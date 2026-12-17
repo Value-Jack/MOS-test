@@ -22,7 +22,7 @@ export async function onRequestPost(context) {
   }
 
   const ratings = Array.isArray(body.ratings) ? body.ratings : [];
-  if (ratings.length < 10 || ratings.length > 400) {
+  if (ratings.length < 1 || ratings.length > 400) {
     return jsonResp({ ok: false, error: `Unexpected rating count: ${ratings.length}` }, 400);
   }
 
@@ -70,8 +70,9 @@ export async function onRequestPost(context) {
   const nSet = new Set(nonRepeat.map((r) => r.n_mos));
   const sSet = new Set(nonRepeat.map((r) => r.s_mos));
   const flags = [];
+  if (nonRepeat.length < 40) flags.push('incomplete');
   if (durationSec < 60) flags.push('too_fast');
-  if (nSet.size <= 1 && sSet.size <= 1) flags.push('flat_scores');
+  if (nonRepeat.length >= 10 && nSet.size <= 1 && sSet.size <= 1) flags.push('flat_scores');
   if ((repeatDiffN !== null && repeatDiffN >= 2) || (repeatDiffS !== null && repeatDiffS >= 2)) {
     flags.push('repeat_mismatch');
   }

@@ -12,8 +12,9 @@
         ['Sim-MOS（音色相似度，部分题目）', '仅在带「参考原声」的题目中出现：合成语音的说话人音色与顶部中性参考原声是否像同一个人（忽略情绪变化）。'],
       ],
       legend: '评分刻度：1 = 很差 (Bad) · 2 = 较差 (Poor) · 3 = 一般 (Fair) · 4 = 较好 (Good) · 5 = 极好 (Excellent)',
-      lblName: '昵称 / 学号 / ID（选填）',
-      namePh: '例如：张三 或 Prolific ID',
+      lblName: '用户名（必填）',
+      namePh: '请输入用户名（如姓名、学号或昵称）',
+      nameRequiredErr: '请先输入用户名再开始测听。',
       lblEng: '英语听力水平',
       lblHp: '当前播放设备（推荐耳机）',
       startNew: '开始盲测 →',
@@ -42,7 +43,8 @@
       nextBtn: '下一句 →',
       submitBtn: '提交全部打分 ✓',
       submitting: '正在提交...',
-      incompleteErr: (n) => `本句还有 ${n} 条音频未完成打分（需先试听并选完所有维度），已为你定位到第一条未完成音频。`,
+      noRatingsErr: '请至少完成 1 条音频的打分后再提交。',
+      partialConfirm: (done, total) => `当前已完成 ${done} / ${total} 条音频，还有 ${total - done} 条未打分。确定直接提交已完成的打分吗？`,
       footerOk: '本句已全部完成，可继续。',
       footerTodo: (n) => `本句剩余 ${n} 条待评`,
       dTitle: '感谢参与！盲测打分已完成',
@@ -65,8 +67,9 @@
         ['Sim-MOS (Speaker Similarity, selected clips)', 'Shown on neutral-reference items: how closely the speaker identity matches the Neutral Reference clip at the top (ignoring emotion/style differences).'],
       ],
       legend: 'Scale: 1 = Bad · 2 = Poor · 3 = Fair · 4 = Good · 5 = Excellent',
-      lblName: 'Nickname / Participant ID (optional)',
-      namePh: 'e.g., Alex or Prolific PID',
+      lblName: 'Username (required)',
+      namePh: 'Enter your username (name or ID)',
+      nameRequiredErr: 'Please enter your username before starting.',
       lblEng: 'English Listening Proficiency',
       lblHp: 'Playback Device (Headphones recommended)',
       startNew: 'Start Test →',
@@ -95,7 +98,8 @@
       nextBtn: 'Next Sentence →',
       submitBtn: 'Submit All Ratings ✓',
       submitting: 'Submitting...',
-      incompleteErr: (n) => `${n} clip(s) on this page are still incomplete. Scrolled to the first missing clip.`,
+      noRatingsErr: 'Please complete at least 1 audio rating before submitting.',
+      partialConfirm: (done, total) => `You have rated ${done} / ${total} clips (${total - done} remaining). Submit the completed ratings anyway?`,
       footerOk: 'Page complete!',
       footerTodo: (n) => `${n} clip(s) remaining on this page`,
       dTitle: 'Thank You! Listening Test Complete',
@@ -482,6 +486,7 @@
     for (const page of state.pages) {
       const item = config.items[page.item_key];
       for (const clip of page.clips) {
+        if (!isSlotComplete(page, clip)) continue;
         const rec = state.ratings[clip.slot_id];
         ratings.push({
           benchmark: item.benchmark,
@@ -657,8 +662,23 @@
       renderWelcome();
     });
 
+    $('rater-name').addEventListener('input', () => {
+      $('welcome-err').classList.add('hidden');
+    });
+    $('rater-name').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !$('start-btn').disabled) $('start-btn').click();
+    });
+
     $('start-btn').addEventListener('click', () => {
-      state.rater_name = $('rater-name').value.trim();
+      const name = $('rater-name').value.trim();
+      if (!name) {
+        $('welcome-err').textContent = T().nameRequiredErr;
+        $('welcome-err').classList.remove('hidden');
+        $('rater-name').focus();
+        return;
+      }
+      $('welcome-err').classList.add('hidden');
+      state.rater_name = name;
       state.english_level = $('english-level').value;
       state.headphone = $('headphone').value;
       if (!state.started_at) state.started_at = Date.now();
@@ -679,27 +699,27 @@
 
     $('next-btn').addEventListener('click', () => {
       stopCurrentAudio(null);
-      const page = state.pages[state.page_idx];
-      const missing = page.clips.filter((c) => !isSlotComplete(page, c));
-      if (missing.length > 0) {
-        const err = $('t-error');
-        err.textContent = T().incompleteErr(missing.length);
-        err.classList.remove('hidden');
-        const firstCard = $('clip-list').querySelector(`[data-slot-id="${CSS.escape(missing[0].slot_id)}"]`);
-        if (firstCard) {
-          firstCard.classList.add('missing-flash');
-          firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        return;
-      }
+      $('t-error').classList.add('hidden');
 
       if (state.page_idx < state.pages.length - 1) {
         state.page_idx++;
         saveState();
         renderTask();
-      } else {
-        submitToServer();
+        return;
       }
+
+      const done = totalDoneCount();
+      const total = totalClipsCount();
+      if (done === 0) {
+        $('t-error').textContent = T().noRatingsErr;
+        $('t-error').classList.remove('hidden');
+        $('t-error').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (done < total && !window.confirm(T().partialConfirm(done, total))) {
+        return;
+      }
+      submitToServer();
     });
 
     $('download-json-btn').addEventListener('click', downloadBackup);

@@ -30,8 +30,8 @@
 
       <div class="form-grid">
         <div class="field">
-          <label for="rater-name" id="lbl-name">昵称 / 学号 / ID（选填）</label>
-          <input id="rater-name" type="text" placeholder="例如：张三 或 Prolific ID">
+          <label for="rater-name" id="lbl-name">用户名（必填）</label>
+          <input id="rater-name" type="text" required placeholder="请输入用户名（如姓名、学号或昵称）">
         </div>
         <div class="field">
           <label for="english-level" id="lbl-eng">英语听力水平</label>
@@ -49,6 +49,8 @@
           </select>
         </div>
       </div>
+
+      <div id="welcome-err" class="banner err hidden"></div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:10px;">
         <div class="small muted" id="w-set-info"></div>
