@@ -23,6 +23,8 @@
       setInfo: (setLabel, nItems, nClips) => `当前分配：${setLabel}（共 ${nItems} 句，${nClips} 条短音频，预计 8–10 分钟）`,
       resumeBanner: (done, total) => `检测到上次未完成的进度（已完成 ${done}/${total} 条音频），点击「继续上次进度」可无缝恢复。`,
       stepPill: (i, n) => `第 ${i} / ${n} 句`,
+      lblJump: '跳转至',
+      jumpOpt: (i, tag, done, total) => `第 ${i} 句 · ${tag} (${done}/${total})`,
       bmTextrol: 'Part A · TextrolSpeech（单句属性控制）',
       bmInstruct: (tier) => `Part B · InstructTTSEval（${tier === 'DSD' ? '直接风格描述 DSD' : '角色扮演 RP'}）`,
       clipCount: (done, total) => `本句已完成 ${done} / ${total} 条`,
@@ -81,6 +83,8 @@
       setInfo: (setLabel, nItems, nClips) => `Assigned: ${setLabel} (${nItems} sentences, ${nClips} short clips, ~8–10 min)`,
       resumeBanner: (done, total) => `Saved progress found (${done}/${total} clips rated). Click "Resume Progress" to continue.`,
       stepPill: (i, n) => `Sentence ${i} / ${n}`,
+      lblJump: 'Jump to',
+      jumpOpt: (i, tag, done, total) => `#${i} · ${tag} (${done}/${total})`,
       bmTextrol: 'Part A · TextrolSpeech (Attribute Control)',
       bmInstruct: (tier) => `Part B · InstructTTSEval (${tier === 'DSD' ? 'Direct Style Description' : 'Role-Play'})`,
       clipCount: (done, total) => `Rated ${done} / ${total} on this page`,
@@ -187,18 +191,9 @@
     const iKeys = shuffleSeeded(itemKeys.filter((k) => k.startsWith('instructttseval:')), seed + ':i');
     const orderedKeys = [...tKeys, ...iKeys];
 
-    return orderedKeys.map((itemKey, pageIdx) => {
+    return orderedKeys.map((itemKey) => {
       const item = config.items[itemKey];
       const baseClips = item.clips.map((c) => ({ ...c, is_repeat: false, slot_id: `${itemKey}::${c.sys}::0` }));
-      // Add 1 hidden repeat clip on the very first sentence for intra-rater QC
-      if (pageIdx === 0) {
-        const repTarget = baseClips.find((c) => c.sys === 'mani24') || baseClips[0];
-        baseClips.push({
-          ...repTarget,
-          is_repeat: true,
-          slot_id: `${itemKey}::${repTarget.sys}::rep`,
-        });
-      }
       const shuffled = shuffleSeeded(baseClips, `${seed}:${itemKey}`);
       return {
         item_key: itemKey,
@@ -297,6 +292,7 @@
 
     $('t-step-pill').textContent = t.stepPill(state.page_idx + 1, state.pages.length);
     $('t-bm-pill').textContent = item.benchmark === 'textrol' ? t.bmTextrol : t.bmInstruct(item.tier);
+    $('lbl-jump').textContent = t.lblJump;
     $('t-target-text').textContent = item.text;
     $('t-style-prompt').textContent = item.style_prompt;
     $('prev-btn').textContent = t.prevBtn;
@@ -470,6 +466,46 @@
     }
   }
 
+  function jumpToPage(targetIdx) {
+    const nextIdx = Math.max(0, Math.min(state.pages.length - 1, Number(targetIdx)));
+    if (nextIdx === state.page_idx) return;
+    stopCurrentAudio(null);
+    state.page_idx = nextIdx;
+    saveState();
+    renderTask();
+  }
+
+  function renderJumpNav() {
+    const t = T();
+    const sel = $('jump-select');
+    const pillsEl = $('jump-pills');
+    sel.innerHTML = '';
+    pillsEl.innerHTML = '';
+
+    state.pages.forEach((pg, i) => {
+      const it = config.items[pg.item_key];
+      const tag = it.benchmark === 'textrol' ? 'Textrol' : it.tier;
+      const done = pg.clips.filter((c) => isSlotComplete(pg, c)).length;
+      const total = pg.clips.length;
+
+      const opt = new Option(t.jumpOpt(i + 1, tag, done, total), String(i));
+      if (i === state.page_idx) opt.selected = true;
+      sel.add(opt);
+
+      const b = document.createElement('button');
+      b.type = 'button';
+      let cls = 'jump-pill';
+      if (i === state.page_idx) cls += ' active';
+      else if (done === total && total > 0) cls += ' done';
+      else if (done > 0) cls += ' partial';
+      b.className = cls;
+      b.textContent = done === total && total > 0 && i !== state.page_idx ? `${i + 1}✓` : String(i + 1);
+      b.title = t.jumpOpt(i + 1, tag, done, total);
+      b.addEventListener('click', () => jumpToPage(i));
+      pillsEl.appendChild(b);
+    });
+  }
+
   function updatePageProgress() {
     const t = T();
     const page = state.pages[state.page_idx];
@@ -484,6 +520,7 @@
 
     const rem = pageTotal - pageDone;
     $('footer-status').textContent = rem === 0 ? t.footerOk : t.footerTodo(rem);
+    renderJumpNav();
   }
 
   function buildSubmissionPayload() {
@@ -655,10 +692,24 @@
       (reqSet === null || saved.set_id === reqSet)
     ) {
       state = saved;
+      // Strip legacy hidden repeat clip if restored from an older localStorage session
+      let stripped = false;
+      for (const pg of state.pages || []) {
+        const before = pg.clips.length;
+        pg.clips = pg.clips.filter((c) => !c.is_repeat);
+        if (pg.clips.length !== before) stripped = true;
+      }
+      if (stripped) saveState();
       const qLang = params.get('lang');
       if (qLang === 'en' || qLang === 'zh') state.lang = qLang;
     } else {
       await initNewState();
+    }
+
+    const qPage = Number(params.get('page'));
+    if (Number.isInteger(qPage) && qPage >= 1 && qPage <= state.pages.length) {
+      state.page_idx = qPage - 1;
+      saveState();
     }
 
     renderWelcome();
@@ -700,6 +751,10 @@
       $('screen-welcome').classList.add('hidden');
       $('screen-task').classList.remove('hidden');
       renderTask();
+    });
+
+    $('jump-select').addEventListener('change', (e) => {
+      jumpToPage(Number(e.target.value));
     });
 
     $('prev-btn').addEventListener('click', () => {

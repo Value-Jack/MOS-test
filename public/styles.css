@@ -177,6 +177,60 @@ p { margin: 8px 0; }
   transition: width 0.25s ease;
 }
 
+.jump-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.jump-select {
+  padding: 4px 8px;
+  border: 1px solid #bfd0cb;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.jump-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.jump-pill {
+  min-width: 34px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid #cfd9d6;
+  background: #fff;
+  color: var(--muted);
+  font: 600 12.5px/1 system-ui, sans-serif;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.jump-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+.jump-pill.partial {
+  background: var(--warn-bg);
+  border-color: var(--warn-bd);
+  color: var(--warn-ink);
+}
+.jump-pill.done {
+  background: #dff4ea;
+  border-color: var(--ok-bd);
+  color: #0b694a;
+}
+.jump-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .prompt-box {
   background: #f6faf8;
   border-left: 4px solid var(--accent);

@@ -69,9 +69,16 @@
             <span class="pill" id="t-step-pill"></span>
             <span class="pill" id="t-bm-pill"></span>
           </div>
-          <span class="small muted" id="t-clip-count"></span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label class="jump-inline" for="jump-select">
+              <span class="small muted" id="lbl-jump">跳转至</span>
+              <select id="jump-select" class="jump-select" aria-label="选择句子"></select>
+            </label>
+            <span class="small muted" id="t-clip-count"></span>
+          </div>
         </div>
         <div class="progress-wrap"><div class="progress-fill" id="t-progress-fill"></div></div>
+        <div class="jump-pills" id="jump-pills" aria-label="句子快速跳转"></div>
 
         <div class="prompt-box" style="margin-top:14px;">
           <div class="prompt-label" id="lbl-target-text">朗读文本 (Target Text)</div>
