@@ -27,8 +27,15 @@
       bmTextrol: 'Part A · TextrolSpeech（单句属性控制）',
       bmInstruct: (tier) => `Part B · InstructTTSEval（${tier === 'DSD' ? '直接风格描述 DSD' : '角色扮演 RP'}）`,
       clipCount: (done, total) => `本句已完成 ${done} / ${total} 条`,
+      thAudio: '候选音频',
+      thProgress: (done, total) => `本句已评 ${done} / ${total}`,
+      thNDesc: '自然度与音质',
+      thSDesc: '风格指令符合度',
+      selectPh: '请选择',
+      scoreOpts: ['1 - 很差', '2 - 较差', '3 - 一般', '4 - 较好', '5 - 极好'],
+      lockedTip: '请先点击左侧播放键试听音频',
       lblTargetText: '朗读文本 (Target Text)',
-      lblStylePrompt: '风格指令 (Style Instruction)',
+      lblStylePrompt: '风格指令',
       lblRefTitle: '参考说话人原声（中性朗读 Neutral Reference）',
       lblRefHint: '请先听一遍参考原声。下方标有「Sim-MOS」的音频需额外评价音色是否与该参考说话人一致（不看情绪，只看声线）。',
       refNeed: '请先试听参考原声',
@@ -86,6 +93,13 @@
       bmTextrol: 'Part A · TextrolSpeech (Attribute Control)',
       bmInstruct: (tier) => `Part B · InstructTTSEval (${tier === 'DSD' ? 'Direct Style Description' : 'Role-Play'})`,
       clipCount: (done, total) => `Rated ${done} / ${total} on this page`,
+      thAudio: 'Audio Samples',
+      thProgress: (done, total) => `Rated ${done} / ${total}`,
+      thNDesc: 'Naturalness & Quality',
+      thSDesc: 'Style Match',
+      selectPh: 'Select',
+      scoreOpts: ['1 - Bad', '2 - Poor', '3 - Fair', '4 - Good', '5 - Excellent'],
+      lockedTip: 'Play the audio first to unlock rating',
       lblTargetText: 'Target Text',
       lblStylePrompt: 'Style Instruction',
       lblRefTitle: 'Neutral Reference Speaker Audio',
@@ -271,6 +285,57 @@
     currentAudio = exceptEl || null;
   }
 
+  const ICON_PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>';
+  const ICON_PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>';
+  const ICON_VOL = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  const ICON_MUTE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+  let waveDrawers = [];
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.round(Number.isFinite(sec) ? sec : 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, '0')}`;
+  }
+
+  function drawWaveform(canvas, peaks, progress) {
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(100, Math.round(rect.width));
+    const h = Math.max(28, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const n = peaks.length;
+    const step = w / n;
+    const barW = Math.max(1.8, Math.min(3.2, step * 0.56));
+    const midY = h / 2;
+    const maxBarH = h - 4;
+    const playedIdx = progress * n;
+
+    for (let i = 0; i < n; i++) {
+      const val = Math.max(6, Math.min(100, peaks[i])) / 100;
+      const barH = Math.max(3, val * maxBarH);
+      const x = i * step + (step - barW) / 2;
+      const y = midY - barH / 2;
+      ctx.fillStyle = i < playedIdx ? '#1c7c6f' : '#b7cfc9';
+      const r = barW / 2;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x, y, barW, barH, r) : ctx.rect(x, y, barW, barH);
+      ctx.fill();
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    for (const fn of waveDrawers) fn();
+  });
+
   function renderTask() {
     const t = T();
     $('brand-title').textContent = t.brand;
@@ -278,8 +343,9 @@
     $('t-legend').textContent = t.legend;
     $('lbl-target-text').textContent = t.lblTargetText;
     $('lbl-style-prompt').textContent = t.lblStylePrompt;
-    $('lbl-ref-title').textContent = t.lblRefTitle;
-    $('lbl-ref-hint').textContent = t.lblRefHint;
+    $('th-audio').textContent = t.thAudio;
+    $('th-n-desc').textContent = t.thNDesc;
+    $('th-s-desc').textContent = t.thSDesc;
     $('t-error').classList.add('hidden');
 
     const page = state.pages[state.page_idx];
@@ -290,7 +356,9 @@
     $('t-bm-pill').textContent = item.benchmark === 'textrol' ? t.bmTextrol : t.bmInstruct(item.tier);
     $('lbl-jump').textContent = t.lblJump;
     $('t-target-text').textContent = item.text;
-    $('t-style-prompt').textContent = item.style_prompt;
+    $('t-style-prompt').textContent = state.lang === 'zh'
+      ? (item.style_prompt_zh || item.style_prompt)
+      : item.style_prompt;
     $('prev-btn').textContent = t.prevBtn;
     $('prev-btn').disabled = state.page_idx === 0;
     $('next-btn').textContent = isLast ? t.submitBtn : t.nextBtn;
@@ -303,8 +371,13 @@
 
     const listEl = $('clip-list');
     listEl.innerHTML = '';
+    waveDrawers = [];
 
     page.clips.forEach((clip, idx) => {
+      const liveClip = item.clips.find((x) => x.sys === clip.sys) || clip;
+      const peaks = Array.isArray(liveClip.peaks) && liveClip.peaks.length ? liveClip.peaks : new Array(56).fill(35);
+      const fallbackDur = liveClip.dur || clip.dur || 0;
+
       const rec = state.ratings[clip.slot_id] || {
         n_mos: null,
         s_mos: null,
@@ -315,114 +388,219 @@
       };
       state.ratings[clip.slot_id] = rec;
 
-      const card = document.createElement('div');
-      card.className = 'clip-card' + (isSlotComplete(page, clip) ? ' done' : '');
-      card.dataset.slotId = clip.slot_id;
+      const rowEl = document.createElement('div');
+      rowEl.className = 'audio-row' + (isSlotComplete(page, clip) ? ' done' : '');
+      rowEl.dataset.slotId = clip.slot_id;
 
-      const head = document.createElement('div');
-      head.className = 'clip-head';
-      head.innerHTML = `<span class="clip-title">${t.audioLabel(idx + 1)}</span>`;
-      const badge = document.createElement('span');
-      badge.className = rec.unlocked ? 'pill ok' : 'pill warn';
-      badge.textContent = rec.unlocked ? t.playDone : t.playNeed;
-      head.appendChild(badge);
-      card.appendChild(head);
+      // Left player cell
+      const playerCell = document.createElement('div');
+      playerCell.className = 'player-cell';
+
+      const idxSpan = document.createElement('span');
+      idxSpan.className = 'row-idx';
+      idxSpan.textContent = String(idx + 1).padStart(2, '0');
+      playerCell.appendChild(idxSpan);
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'play-btn';
+      playBtn.innerHTML = ICON_PLAY;
+      playBtn.setAttribute('aria-label', `Play ${idx + 1}`);
+      playerCell.appendChild(playBtn);
+
+      const waveWrap = document.createElement('div');
+      waveWrap.className = 'wave-wrap';
+      const canvas = document.createElement('canvas');
+      canvas.className = 'wave-canvas';
+      waveWrap.appendChild(canvas);
+      playerCell.appendChild(waveWrap);
+
+      const timeLbl = document.createElement('span');
+      timeLbl.className = 'time-label';
+      timeLbl.textContent = `${fmtTime(0)} / ${fmtTime(fallbackDur)}`;
+      playerCell.appendChild(timeLbl);
+
+      const volBtn = document.createElement('button');
+      volBtn.type = 'button';
+      volBtn.className = 'vol-btn';
+      volBtn.innerHTML = ICON_VOL;
+      volBtn.setAttribute('aria-label', 'Mute / Unmute');
+      playerCell.appendChild(volBtn);
 
       const audio = document.createElement('audio');
-      audio.controls = true;
+      audio.className = 'native-audio';
       audio.preload = 'metadata';
-      audio.src = clip.url;
+      audio.src = liveClip.url || clip.url;
+      playerCell.appendChild(audio);
+
+      let rafId = null;
       let lastTime = 0;
+
+      const getDur = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : fallbackDur);
+      const redraw = () => {
+        const d = getDur();
+        const prog = d > 0 ? Math.max(0, Math.min(1, audio.currentTime / d)) : 0;
+        drawWaveform(canvas, peaks, prog);
+        timeLbl.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(d)}`;
+      };
+      waveDrawers.push(redraw);
+
+      const stopRaf = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+      const tick = () => {
+        redraw();
+        if (!audio.paused && !audio.ended) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      };
+
+      audio.addEventListener('loadedmetadata', redraw);
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          stopCurrentAudio(audio);
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+
+      waveWrap.addEventListener('click', (e) => {
+        const rect = waveWrap.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const d = getDur();
+        if (d > 0) {
+          audio.currentTime = ratio * d;
+          redraw();
+        }
+        if (audio.paused) {
+          stopCurrentAudio(audio);
+          audio.play().catch(() => {});
+        }
+      });
+
+      volBtn.addEventListener('click', () => {
+        audio.muted = !audio.muted;
+        volBtn.innerHTML = audio.muted ? ICON_MUTE : ICON_VOL;
+      });
+
       audio.addEventListener('play', () => {
         stopCurrentAudio(audio);
+        playBtn.innerHTML = ICON_PAUSE;
+        playBtn.classList.add('playing');
         rec.play_count = (rec.play_count || 0) + 1;
         lastTime = audio.currentTime || 0;
         saveState();
+        stopRaf();
+        rafId = requestAnimationFrame(tick);
       });
+
+      audio.addEventListener('pause', () => {
+        playBtn.innerHTML = ICON_PLAY;
+        playBtn.classList.remove('playing');
+        stopRaf();
+        redraw();
+      });
+
       audio.addEventListener('timeupdate', () => {
         const dt = audio.currentTime - lastTime;
         if (dt > 0 && dt < 1.5) {
           rec.played_sec = Number(((rec.played_sec || 0) + dt).toFixed(2));
         }
         lastTime = audio.currentTime;
-        const threshold = Math.min(1.0, (audio.duration || clip.dur || 2) * 0.45);
+        const threshold = Math.min(0.8, (getDur() || 2) * 0.45);
         if (!rec.unlocked && audio.currentTime >= threshold) {
           rec.unlocked = true;
-          badge.className = 'pill ok';
-          badge.textContent = t.playDone;
           saveState();
           refreshClipLocks();
         }
       });
+
       audio.addEventListener('ended', () => {
+        playBtn.innerHTML = ICON_PLAY;
+        playBtn.classList.remove('playing');
+        stopRaf();
         if (!rec.unlocked) {
           rec.unlocked = true;
-          badge.className = 'pill ok';
-          badge.textContent = t.playDone;
           saveState();
           refreshClipLocks();
         }
+        const d = getDur();
+        drawWaveform(canvas, peaks, 1);
+        timeLbl.textContent = `${fmtTime(d)} / ${fmtTime(d)}`;
       });
-      card.appendChild(audio);
 
-      const rowsWrap = document.createElement('div');
-      rowsWrap.className = 'rate-rows';
+      rowEl.appendChild(playerCell);
 
+      // Dropdown cells for N-MOS and S-MOS
       const dims = [
-        ['n_mos', t.nLabel],
-        ['s_mos', t.sLabel],
+        ['n_mos', `N-MOS ${t.thNDesc}`],
+        ['s_mos', `S-MOS ${t.thSDesc}`],
       ];
 
-      for (const [dimKey, label] of dims) {
-        const row = document.createElement('div');
-        row.className = 'rate-row';
-        row.dataset.slotId = clip.slot_id;
+      for (const [dimKey, mobileLabel] of dims) {
+        const cell = document.createElement('div');
+        cell.className = 'select-cell';
+        cell.addEventListener('click', () => {
+          if (!rec.unlocked) {
+            playBtn.classList.add('pulse-hint');
+            setTimeout(() => playBtn.classList.remove('pulse-hint'), 650);
+          }
+        });
 
-        const lbl = document.createElement('span');
-        lbl.className = 'rate-label';
-        lbl.textContent = label;
-        row.appendChild(lbl);
+        const ml = document.createElement('div');
+        ml.className = 'mobile-dim-label';
+        ml.textContent = mobileLabel;
+        cell.appendChild(ml);
 
-        const btns = document.createElement('div');
-        btns.className = 'rate-btns';
+        const sel = document.createElement('select');
+        sel.className = 'mos-select' + (rec[dimKey] ? ' has-val' : '');
+        sel.dataset.slotId = clip.slot_id;
+        sel.setAttribute('aria-label', `${idx + 1} ${mobileLabel}`);
+
+        const ph = new Option(t.selectPh, '');
+        sel.add(ph);
         for (let val = 1; val <= 5; val++) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'score-btn' + (rec[dimKey] === val ? ' selected' : '');
-          b.textContent = String(val);
-          b.addEventListener('click', () => {
-            rec[dimKey] = val;
-            for (const sib of btns.querySelectorAll('.score-btn')) {
-              sib.classList.toggle('selected', Number(sib.textContent) === val);
-            }
-            card.classList.toggle('done', isSlotComplete(page, clip));
-            card.classList.remove('missing-flash');
-            saveState();
-            updatePageProgress();
-          });
-          btns.appendChild(b);
+          const opt = new Option(t.scoreOpts[val - 1], String(val));
+          if (rec[dimKey] === val) opt.selected = true;
+          sel.add(opt);
         }
-        row.appendChild(btns);
-        rowsWrap.appendChild(row);
+
+        sel.addEventListener('change', () => {
+          rec[dimKey] = sel.value ? Number(sel.value) : null;
+          sel.classList.toggle('has-val', !!rec[dimKey]);
+          rowEl.classList.toggle('done', isSlotComplete(page, clip));
+          saveState();
+          updatePageProgress();
+        });
+
+        cell.appendChild(sel);
+        rowEl.appendChild(cell);
       }
 
-      card.appendChild(rowsWrap);
-      listEl.appendChild(card);
+      listEl.appendChild(rowEl);
     });
 
     refreshClipLocks();
     updatePageProgress();
+    requestAnimationFrame(() => {
+      for (const fn of waveDrawers) fn();
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function refreshClipLocks() {
-    for (const row of $('clip-list').querySelectorAll('.rate-row')) {
-      const rec = state.ratings[row.dataset.slotId];
+    const tip = T().lockedTip;
+    for (const sel of $('clip-list').querySelectorAll('.mos-select')) {
+      const rec = state.ratings[sel.dataset.slotId];
       const unlocked = !!(rec && rec.unlocked);
-      row.classList.toggle('locked', !unlocked);
-      for (const b of row.querySelectorAll('.score-btn')) {
-        b.disabled = !unlocked;
-      }
+      sel.disabled = !unlocked;
+      sel.title = unlocked ? '' : tip;
     }
   }
 
@@ -475,6 +653,7 @@
     const allTotal = totalClipsCount();
 
     $('t-clip-count').textContent = t.clipCount(pageDone, pageTotal);
+    $('th-progress').textContent = t.thProgress(pageDone, pageTotal);
     $('t-progress-fill').style.width = `${Math.round((allDone / allTotal) * 100)}%`;
     $('top-progress').textContent = t.topProgress(allDone, allTotal);
 

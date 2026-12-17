@@ -102,7 +102,18 @@
 
       <div class="scale-legend" id="t-legend"></div>
       <div id="t-error" class="banner err hidden"></div>
-      <div id="clip-list" class="clip-list"></div>
+      <div class="audio-table-box">
+        <div class="audio-table-head">
+          <div class="head-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1c7c6f" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="7" x2="8" y2="17"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/></svg>
+            <strong id="th-audio">候选音频</strong>
+            <span id="th-progress">本句已评 0 / 11</span>
+          </div>
+          <div class="head-title head-dim"><strong id="th-n-code">N-MOS</strong> <span id="th-n-desc">自然度与音质</span></div>
+          <div class="head-title head-dim"><strong id="th-s-code">S-MOS</strong> <span id="th-s-desc">风格指令符合度</span></div>
+        </div>
+        <div id="clip-list" class="clip-list"></div>
+      </div>
 
       <div class="nav-footer">
         <button class="btn" id="prev-btn" type="button">← 上一句</button>
