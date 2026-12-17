@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Instruction-Following TTS 盲测打分平台 (MOS Test)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-title">🎧 指令语音合成盲测平台 (MOS Test)</div>
+      <div class="top-right">
+        <span class="pill" id="top-progress">加载中...</span>
+        <button class="btn small" id="lang-btn" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcome / Onboarding Screen -->
+    <section id="screen-welcome" class="card">
+      <h1 id="w-title">指令可控语音合成主观盲测（MOS）</h1>
+      <p class="muted" id="w-desc"></p>
+
+      <div class="rubric-grid" id="w-rubric"></div>
+      <div class="scale-legend" id="w-legend"></div>
+
+      <div id="resume-banner" class="banner ok hidden"></div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="rater-name" id="lbl-name">昵称 / 学号 / ID（选填）</label>
+          <input id="rater-name" type="text" placeholder="例如：张三 或 Prolific ID">
+        </div>
+        <div class="field">
+          <label for="english-level" id="lbl-eng">英语听力水平</label>
+          <select id="english-level">
+            <option value="fluent">流利 / 经常听英文 (Fluent)</option>
+            <option value="intermediate" selected>中等 / 可正常听懂 (Intermediate)</option>
+            <option value="native">母语 (Native)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="headphone" id="lbl-hp">当前播放设备（推荐耳机）</label>
+          <select id="headphone">
+            <option value="headphones" selected>耳机 (Headphones / Earphones)</option>
+            <option value="speakers">扬声器 / 外放 (Speakers)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:10px;">
+        <div class="small muted" id="w-set-info"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn hidden" id="reset-btn" type="button">重新开始</button>
+          <button class="btn primary" id="start-btn" type="button" disabled>加载配置中...</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Rating Screen -->
+    <section id="screen-task" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill" id="t-step-pill"></span>
+            <span class="pill" id="t-bm-pill"></span>
+          </div>
+          <span class="small muted" id="t-clip-count"></span>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="t-progress-fill"></div></div>
+
+        <div class="prompt-box" style="margin-top:14px;">
+          <div class="prompt-label" id="lbl-target-text">朗读文本 (Target Text)</div>
+          <div class="prompt-text" id="t-target-text"></div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-label" id="lbl-style-prompt">风格指令 (Style Instruction)</div>
+          <div class="prompt-text" id="t-style-prompt"></div>
+        </div>
+
+        <div id="t-ref-box" class="ref-box hidden">
+          <div class="ref-head">
+            <strong id="lbl-ref-title">参考说话人原声（中性朗读）</strong>
+            <span class="pill warn" id="t-ref-status">请先试听参考原声</span>
+          </div>
+          <p class="small muted" id="lbl-ref-hint" style="margin:0 0 8px;"></p>
+          <audio id="t-ref-audio" controls preload="metadata"></audio>
+        </div>
+      </div>
+
+      <div class="scale-legend" id="t-legend"></div>
+      <div id="t-error" class="banner err hidden"></div>
+      <div id="clip-list" class="clip-list"></div>
+
+      <div class="nav-footer">
+        <button class="btn" id="prev-btn" type="button">← 上一句</button>
+        <div class="small muted" id="footer-status"></div>
+        <button class="btn primary" id="next-btn" type="button">下一句 →</button>
+      </div>
+    </section>
+
+    <!-- Completion Screen -->
+    <section id="screen-done" class="card hidden">
+      <h1 id="d-title">感谢参与！评分已成功提交</h1>
+      <p id="d-desc"></p>
+      <div class="code-box" id="d-code"></div>
+      <div id="d-status-banner" class="banner ok"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+        <button class="btn primary" id="download-json-btn" type="button">下载本地评分备份 (JSON)</button>
+        <button class="btn" id="retry-submit-btn" type="button">重新提交到服务器</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

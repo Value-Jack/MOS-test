@@ -1,0 +1,8 @@
+name = "mos-test"
+compatibility_date = "2026-12-17"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mos-test-db"
+database_id = "bc8eb181-9d7a-49e8-9e00-81d161bc4e33"

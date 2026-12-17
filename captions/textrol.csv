@@ -1,0 +1,11 @@
+﻿idx,id,tier_or_emotion,gender,text,style_prompt,audio_dir,pitch,speed,energy
+1,textrol_0252,angry,F,All this have we won by our labor.,"Speaking at a regular pace, her wrathful pitch is high.",audio/textrol/01_textrol_0252,high,normal,normal
+2,textrol_0583,surprised,F,All this have we won by our labor.,A startled female treble engages in dialogue at a standard speaking speed.,audio/textrol/02_textrol_0583,high,normal,normal
+3,textrol_0444,angry,F,No admits except on party business.,"Her pitch is elevated as she speaks slowly, her wrathful energy level remaining normal.",audio/textrol/03_textrol_0444,high,low,normal
+4,textrol_0236,angry,M,I make her quite nervous at times.,"Speaking rapidly with a normal pitch, the mad male communicator emanates a hint of regular energy.",audio/textrol/04_textrol_0236,normal,high,normal
+5,textrol_0434,angry,M,"Yeah, I miss her.","Displaying high energy, the enraged male speaker's voice adopts a high pitch during conversation.",audio/textrol/05_textrol_0434,high,normal,high
+6,textrol_0385,happy,M,Hannibal come see you.,"With a high pitch, the joyful male speaker's words resonated at a regular speaking speed, carrying a touch of low energy.",audio/textrol/06_textrol_0385,high,normal,low
+7,textrol_0588,sad,M,Who an impetuous boy he is!,"The downcast male voice resonated with a deep, low-pitched tone, its slow speaking speed reflecting a profound lack of energy.",audio/textrol/07_textrol_0588,low,low,low
+8,textrol_0251,surprised,M,"who What am I, a racer, son of god.","Speaking at a moderate speed, the shocked man employs a high-pitched voice with a hint of normal energy.",audio/textrol/08_textrol_0251,high,normal,normal
+9,textrol_0225,sad,M,this turn goes to a hill.,"The disconsolate man's voice exhibits a deep tone, maintaining a regular speaking pace, yet conveying a subdued energy.",audio/textrol/09_textrol_0225,low,normal,low
+10,textrol_0232,neutral,F,Nancy is not sure how she feels.,A woman's subdued utterance maintains a high key.,audio/textrol/10_textrol_0232,high,normal,low

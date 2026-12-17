@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MOS 盲测实时后台管理与数据导出</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">📊 MOS 盲测管理后台（Cloudflare D1）</div>
+      <div class="top-right">
+        <a class="btn small" href="./index.html" style="text-decoration:none;">返回测听页</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>管理员认证与导出</h2>
+      <p class="small muted">输入你在 Cloudflare Pages 环境变量中设置的 <code>ADMIN_TOKEN</code>，即可查看实时评分汇总与一键导出 CSV / JSON。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;">
+        <input id="token-input" type="password" placeholder="输入 ADMIN_TOKEN" style="flex:1;min-width:220px;padding:9px 12px;border:1px solid #bfd0cb;border-radius:8px;font:inherit;">
+        <select id="qc-select" style="padding:9px 11px;border:1px solid #bfd0cb;border-radius:8px;font:inherit;background:#fff;">
+          <option value="ok">仅统计 QC 通过 (qc_flag = ok)</option>
+          <option value="all">统计全部提交 (含异常标记)</option>
+        </select>
+        <button class="btn primary" id="load-btn" type="button">刷新统计</button>
+        <button class="btn" id="csv-btn" type="button" disabled>导出 CSV</button>
+        <button class="btn" id="json-btn" type="button" disabled>导出 JSON</button>
+      </div>
+      <div id="admin-err" class="banner err hidden"></div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="card">
+        <h2>分卷回收进度（Set 1 – Set 5）</h2>
+        <div id="set-pills" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>TextrolSpeech-600 v2（Table 1 · Mean ± 95% CI）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>系统</th><th>有效评分数 (n)</th><th>N-MOS ↑</th><th>S-MOS ↑</th></tr>
+            </thead>
+            <tbody id="tb-textrol"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>InstructTTSEval（Table 2 · Mean ± 95% CI）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>系统</th><th>有效评分数 (n)</th><th>N-MOS ↑</th><th>S-MOS ↑</th><th>Sim-MOS ↑</th></tr>
+            </thead>
+            <tbody id="tb-instruct"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>最近提交记录（最新 100 条）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>时间 (UTC)</th><th>听众</th><th>卷号</th><th>耗时</th>
+                <th>重复题差 (N/S)</th><th>英语/设备</th><th>QC 状态</th>
+              </tr>
+            </thead>
+            <tbody id="tb-recent"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./admin.js"></script>
+</body>
+</html>

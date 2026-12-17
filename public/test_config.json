@@ -1,0 +1,1777 @@
+{
+  "version": "v1-20261217",
+  "title": "Instruction-Following TTS Listening Evaluation (MOS)",
+  "sets": [
+    {
+      "set_id": 1,
+      "item_keys": [
+        "textrol:textrol_0252",
+        "textrol:textrol_0588",
+        "instructttseval:DSD_en_585",
+        "instructttseval:RP_en_341"
+      ]
+    },
+    {
+      "set_id": 2,
+      "item_keys": [
+        "textrol:textrol_0583",
+        "textrol:textrol_0236",
+        "instructttseval:DSD_en_613",
+        "instructttseval:RP_en_21"
+      ]
+    },
+    {
+      "set_id": 3,
+      "item_keys": [
+        "textrol:textrol_0444",
+        "textrol:textrol_0385",
+        "instructttseval:DSD_en_84",
+        "instructttseval:RP_en_720"
+      ]
+    },
+    {
+      "set_id": 4,
+      "item_keys": [
+        "textrol:textrol_0434",
+        "textrol:textrol_0232",
+        "instructttseval:DSD_en_797",
+        "instructttseval:RP_en_234"
+      ]
+    },
+    {
+      "set_id": 5,
+      "item_keys": [
+        "textrol:textrol_0251",
+        "textrol:textrol_0225",
+        "instructttseval:DSD_en_693",
+        "instructttseval:RP_en_17"
+      ]
+    }
+  ],
+  "items": {
+    "textrol:textrol_0252": {
+      "key": "textrol:textrol_0252",
+      "benchmark": "textrol",
+      "id": "textrol_0252",
+      "tier": "angry",
+      "gender": "F",
+      "text": "All this have we won by our labor.",
+      "style_prompt": "Speaking at a regular pace, her wrathful pitch is high.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/01_textrol_0252/mani24.mp3",
+          "dur": 2.64,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/01_textrol_0252/mani6.mp3",
+          "dur": 2.16,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/01_textrol_0252/mani4.mp3",
+          "dur": 2.4,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/01_textrol_0252/cv.mp3",
+          "dur": 2.96,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/01_textrol_0252/emo.mp3",
+          "dur": 3.39,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/01_textrol_0252/vox.mp3",
+          "dur": 2.83,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/01_textrol_0252/parler.mp3",
+          "dur": 2.24,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/01_textrol_0252/controlspeech_prompttts.mp3",
+          "dur": 1.61,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/01_textrol_0252/controlspeech_promptstyle.mp3",
+          "dur": 2.12,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/01_textrol_0252/promptttspp.mp3",
+          "dur": 2.25,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/01_textrol_0252/gt.mp3",
+          "dur": 2.7,
+          "rate_sim": false
+        }
+      ]
+    },
+    "textrol:textrol_0583": {
+      "key": "textrol:textrol_0583",
+      "benchmark": "textrol",
+      "id": "textrol_0583",
+      "tier": "surprised",
+      "gender": "F",
+      "text": "All this have we won by our labor.",
+      "style_prompt": "A startled female treble engages in dialogue at a standard speaking speed.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/02_textrol_0583/mani24.mp3",
+          "dur": 2.56,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/02_textrol_0583/mani6.mp3",
+          "dur": 2.4,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/02_textrol_0583/mani4.mp3",
+          "dur": 2.8,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/02_textrol_0583/cv.mp3",
+          "dur": 2.36,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/02_textrol_0583/emo.mp3",
+          "dur": 3.03,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/02_textrol_0583/vox.mp3",
+          "dur": 2.91,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/02_textrol_0583/parler.mp3",
+          "dur": 2.17,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/02_textrol_0583/controlspeech_prompttts.mp3",
+          "dur": 1.65,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/02_textrol_0583/controlspeech_promptstyle.mp3",
+          "dur": 1.51,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/02_textrol_0583/promptttspp.mp3",
+          "dur": 2.3,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/02_textrol_0583/gt.mp3",
+          "dur": 2.92,
+          "rate_sim": false
+        }
+      ]
+    },
+    "textrol:textrol_0444": {
+      "key": "textrol:textrol_0444",
+      "benchmark": "textrol",
+      "id": "textrol_0444",
+      "tier": "angry",
+      "gender": "F",
+      "text": "No admits except on party business.",
+      "style_prompt": "Her pitch is elevated as she speaks slowly, her wrathful energy level remaining normal.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/03_textrol_0444/mani24.mp3",
+          "dur": 3.44,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/03_textrol_0444/mani6.mp3",
+          "dur": 2.64,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/03_textrol_0444/mani4.mp3",
+          "dur": 2.96,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/03_textrol_0444/cv.mp3",
+          "dur": 3.36,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/03_textrol_0444/emo.mp3",
+          "dur": 2.91,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/03_textrol_0444/vox.mp3",
+          "dur": 2.89,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/03_textrol_0444/parler.mp3",
+          "dur": 3.0,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/03_textrol_0444/controlspeech_prompttts.mp3",
+          "dur": 1.88,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/03_textrol_0444/controlspeech_promptstyle.mp3",
+          "dur": 2.2,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/03_textrol_0444/promptttspp.mp3",
+          "dur": 2.83,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/03_textrol_0444/gt.mp3",
+          "dur": 3.09,
+          "rate_sim": false
+        }
+      ]
+    },
+    "textrol:textrol_0236": {
+      "key": "textrol:textrol_0236",
+      "benchmark": "textrol",
+      "id": "textrol_0236",
+      "tier": "angry",
+      "gender": "M",
+      "text": "I make her quite nervous at times.",
+      "style_prompt": "Speaking rapidly with a normal pitch, the mad male communicator emanates a hint of regular energy.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/04_textrol_0236/mani24.mp3",
+          "dur": 2.08,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/04_textrol_0236/mani6.mp3",
+          "dur": 2.16,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/04_textrol_0236/mani4.mp3",
+          "dur": 2.24,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/04_textrol_0236/cv.mp3",
+          "dur": 2.8,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/04_textrol_0236/emo.mp3",
+          "dur": 2.31,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/04_textrol_0236/vox.mp3",
+          "dur": 2.04,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/04_textrol_0236/parler.mp3",
+          "dur": 1.54,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/04_textrol_0236/controlspeech_prompttts.mp3",
+          "dur": 1.52,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/04_textrol_0236/controlspeech_promptstyle.mp3",
+          "dur": 1.88,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/04_textrol_0236/promptttspp.mp3",
+          "dur": 2.29,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/04_textrol_0236/gt.mp3",
+          "dur": 2.36,
+          "rate_sim": false
+        }
+      ]
+    },
+    "textrol:textrol_0434": {
+      "key": "textrol:textrol_0434",
+      "benchmark": "textrol",
+      "id": "textrol_0434",
+      "tier": "angry",
+      "gender": "M",
+      "text": "Yeah, I miss her.",
+      "style_prompt": "Displaying high energy, the enraged male speaker's voice adopts a high pitch during conversation.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/05_textrol_0434/mani24.mp3",
+          "dur": 1.6,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/05_textrol_0434/mani6.mp3",
+          "dur": 1.36,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/05_textrol_0434/mani4.mp3",
+          "dur": 1.6,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/05_textrol_0434/cv.mp3",
+          "dur": 1.76,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/05_textrol_0434/emo.mp3",
+          "dur": 2.01,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/05_textrol_0434/vox.mp3",
+          "dur": 1.75,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/05_textrol_0434/parler.mp3",
+          "dur": 1.56,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/05_textrol_0434/controlspeech_prompttts.mp3",
+          "dur": 0.64,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/05_textrol_0434/controlspeech_promptstyle.mp3",
+          "dur": 1.28,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/05_textrol_0434/promptttspp.mp3",
+          "dur": 1.57,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/05_textrol_0434/gt.mp3",
+          "dur": 1.88,
+          "rate_sim": false
+        }
+      ]
+    },
+    "textrol:textrol_0385": {
+      "key": "textrol:textrol_0385",
+      "benchmark": "textrol",
+      "id": "textrol_0385",
+      "tier": "happy",
+      "gender": "M",
+      "text": "Hannibal come see you.",
+      "style_prompt": "With a high pitch, the joyful male speaker's words resonated at a regular speaking speed, carrying a touch of low energy.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/06_textrol_0385/mani24.mp3",
+          "dur": 1.68,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/06_textrol_0385/mani6.mp3",
+          "dur": 1.68,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/06_textrol_0385/mani4.mp3",
+          "dur": 1.68,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/06_textrol_0385/cv.mp3",
+          "dur": 1.84,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/06_textrol_0385/emo.mp3",
+          "dur": 1.47,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/06_textrol_0385/vox.mp3",
+          "dur": 2.03,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/06_textrol_0385/parler.mp3",
+          "dur": 1.52,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/06_textrol_0385/controlspeech_prompttts.mp3",
+          "dur": 1.03,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/06_textrol_0385/controlspeech_promptstyle.mp3",
+          "dur": 1.08,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/06_textrol_0385/promptttspp.mp3",
+          "dur": 1.26,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/06_textrol_0385/gt.mp3",
+          "dur": 1.9,
+          "rate_sim": false
+        }
+      ]
+    },
+    "textrol:textrol_0588": {
+      "key": "textrol:textrol_0588",
+      "benchmark": "textrol",
+      "id": "textrol_0588",
+      "tier": "sad",
+      "gender": "M",
+      "text": "Who an impetuous boy he is!",
+      "style_prompt": "The downcast male voice resonated with a deep, low-pitched tone, its slow speaking speed reflecting a profound lack of energy.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/07_textrol_0588/mani24.mp3",
+          "dur": 2.48,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/07_textrol_0588/mani6.mp3",
+          "dur": 2.48,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/07_textrol_0588/mani4.mp3",
+          "dur": 2.56,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/07_textrol_0588/cv.mp3",
+          "dur": 2.72,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/07_textrol_0588/emo.mp3",
+          "dur": 3.13,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/07_textrol_0588/vox.mp3",
+          "dur": 1.72,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/07_textrol_0588/parler.mp3",
+          "dur": 3.03,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/07_textrol_0588/controlspeech_prompttts.mp3",
+          "dur": 1.37,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/07_textrol_0588/controlspeech_promptstyle.mp3",
+          "dur": 1.75,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/07_textrol_0588/promptttspp.mp3",
+          "dur": 1.72,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/07_textrol_0588/gt.mp3",
+          "dur": 2.75,
+          "rate_sim": false
+        }
+      ]
+    },
+    "textrol:textrol_0251": {
+      "key": "textrol:textrol_0251",
+      "benchmark": "textrol",
+      "id": "textrol_0251",
+      "tier": "surprised",
+      "gender": "M",
+      "text": "who What am I, a racer, son of god.",
+      "style_prompt": "Speaking at a moderate speed, the shocked man employs a high-pitched voice with a hint of normal energy.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/08_textrol_0251/mani24.mp3",
+          "dur": 4.4,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/08_textrol_0251/mani6.mp3",
+          "dur": 3.68,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/08_textrol_0251/mani4.mp3",
+          "dur": 3.52,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/08_textrol_0251/cv.mp3",
+          "dur": 3.6,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/08_textrol_0251/emo.mp3",
+          "dur": 3.49,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/08_textrol_0251/vox.mp3",
+          "dur": 3.25,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/08_textrol_0251/parler.mp3",
+          "dur": 2.71,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/08_textrol_0251/controlspeech_prompttts.mp3",
+          "dur": 1.69,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/08_textrol_0251/controlspeech_promptstyle.mp3",
+          "dur": 1.91,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/08_textrol_0251/promptttspp.mp3",
+          "dur": 3.36,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/08_textrol_0251/gt.mp3",
+          "dur": 3.76,
+          "rate_sim": false
+        }
+      ]
+    },
+    "textrol:textrol_0225": {
+      "key": "textrol:textrol_0225",
+      "benchmark": "textrol",
+      "id": "textrol_0225",
+      "tier": "sad",
+      "gender": "M",
+      "text": "this turn goes to a hill.",
+      "style_prompt": "The disconsolate man's voice exhibits a deep tone, maintaining a regular speaking pace, yet conveying a subdued energy.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/09_textrol_0225/mani24.mp3",
+          "dur": 2.48,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/09_textrol_0225/mani6.mp3",
+          "dur": 2.32,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/09_textrol_0225/mani4.mp3",
+          "dur": 2.32,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/09_textrol_0225/cv.mp3",
+          "dur": 2.24,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/09_textrol_0225/emo.mp3",
+          "dur": 2.52,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/09_textrol_0225/vox.mp3",
+          "dur": 2.2,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/09_textrol_0225/parler.mp3",
+          "dur": 1.54,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/09_textrol_0225/controlspeech_prompttts.mp3",
+          "dur": 1.2,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/09_textrol_0225/controlspeech_promptstyle.mp3",
+          "dur": 1.32,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/09_textrol_0225/promptttspp.mp3",
+          "dur": 1.72,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/09_textrol_0225/gt.mp3",
+          "dur": 2.12,
+          "rate_sim": false
+        }
+      ]
+    },
+    "textrol:textrol_0232": {
+      "key": "textrol:textrol_0232",
+      "benchmark": "textrol",
+      "id": "textrol_0232",
+      "tier": "neutral",
+      "gender": "F",
+      "text": "Nancy is not sure how she feels.",
+      "style_prompt": "A woman's subdued utterance maintains a high key.",
+      "ref_url": null,
+      "ref_dur": null,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/textrol/10_textrol_0232/mani24.mp3",
+          "dur": 2.0,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/textrol/10_textrol_0232/mani6.mp3",
+          "dur": 2.4,
+          "rate_sim": false
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/textrol/10_textrol_0232/mani4.mp3",
+          "dur": 2.48,
+          "rate_sim": false
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/textrol/10_textrol_0232/cv.mp3",
+          "dur": 3.0,
+          "rate_sim": false
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/textrol/10_textrol_0232/emo.mp3",
+          "dur": 2.75,
+          "rate_sim": false
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/textrol/10_textrol_0232/vox.mp3",
+          "dur": 2.16,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/textrol/10_textrol_0232/parler.mp3",
+          "dur": 1.99,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/textrol/10_textrol_0232/controlspeech_prompttts.mp3",
+          "dur": 1.61,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/textrol/10_textrol_0232/controlspeech_promptstyle.mp3",
+          "dur": 2.13,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/textrol/10_textrol_0232/promptttspp.mp3",
+          "dur": 2.68,
+          "rate_sim": false
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/textrol/10_textrol_0232/gt.mp3",
+          "dur": 3.8,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:DSD_en_585": {
+      "key": "instructttseval:DSD_en_585",
+      "benchmark": "instructttseval",
+      "id": "DSD_en_585",
+      "tier": "DSD",
+      "gender": "M",
+      "text": "Look to your file, you've got a very good case. Make an appeal, let the justice system take its course. Men in wigs showing off in carts isn't justice.",
+      "style_prompt": "Channel an outspoken style that resonates with frustration, blending intense emotion with a commanding presence that captivates the audience.",
+      "ref_url": "audio_mp3/instructttseval/01_DSD_en_585/neutral_ref.mp3",
+      "ref_dur": 5.88,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/mani24.mp3",
+          "dur": 9.92,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/mani6.mp3",
+          "dur": 8.88,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/mani4.mp3",
+          "dur": 9.6,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/cv.mp3",
+          "dur": 10.76,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/emo.mp3",
+          "dur": 10.94,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/vox.mp3",
+          "dur": 8.48,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/parler.mp3",
+          "dur": 10.59,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/controlspeech_prompttts.mp3",
+          "dur": 7.77,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/controlspeech_promptstyle.mp3",
+          "dur": 7.76,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/promptttspp.mp3",
+          "dur": 10.62,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/off24.mp3",
+          "dur": 9.44,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/native_pocket.mp3",
+          "dur": 10.4,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/01_DSD_en_585/gt.mp3",
+          "dur": 10.55,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:DSD_en_84": {
+      "key": "instructttseval:DSD_en_84",
+      "benchmark": "instructttseval",
+      "id": "DSD_en_84",
+      "tier": "DSD",
+      "gender": "M",
+      "text": "Woo! Yeah, baby. Yeah. That's what I'm talking about right there. Yeah.",
+      "style_prompt": "Burst forth with enthusiasm, infusing your tone with a bright and forceful character, while keeping a high and assertive volume that mirrors your overall lively and cheerful personality.",
+      "ref_url": "audio_mp3/instructttseval/02_DSD_en_84/neutral_ref.mp3",
+      "ref_dur": 4.98,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/mani24.mp3",
+          "dur": 3.84,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/mani6.mp3",
+          "dur": 4.8,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/mani4.mp3",
+          "dur": 4.88,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/cv.mp3",
+          "dur": 6.28,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/emo.mp3",
+          "dur": 7.53,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/vox.mp3",
+          "dur": 4.16,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/parler.mp3",
+          "dur": 4.18,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/controlspeech_prompttts.mp3",
+          "dur": 2.77,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/controlspeech_promptstyle.mp3",
+          "dur": 4.03,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/promptttspp.mp3",
+          "dur": 5.78,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/off24.mp3",
+          "dur": 4.0,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/native_pocket.mp3",
+          "dur": 6.4,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/02_DSD_en_84/gt.mp3",
+          "dur": 4.76,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:DSD_en_693": {
+      "key": "instructttseval:DSD_en_693",
+      "benchmark": "instructttseval",
+      "id": "DSD_en_693",
+      "tier": "DSD",
+      "gender": "M",
+      "text": "It is. Honey, if you would have been there, you would have said to get the hibachi.",
+      "style_prompt": "Starting with an emphatic male voice, encapsulate the East Coast American accent through assertive speech, gradually increasing your pace to convey persuasive fluency.",
+      "ref_url": "audio_mp3/instructttseval/03_DSD_en_693/neutral_ref.mp3",
+      "ref_dur": 3.46,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/mani24.mp3",
+          "dur": 3.84,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/mani6.mp3",
+          "dur": 3.84,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/mani4.mp3",
+          "dur": 4.56,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/cv.mp3",
+          "dur": 5.36,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/emo.mp3",
+          "dur": 6.35,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/vox.mp3",
+          "dur": 4.64,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/parler.mp3",
+          "dur": 4.11,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/controlspeech_prompttts.mp3",
+          "dur": 3.53,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/controlspeech_promptstyle.mp3",
+          "dur": 3.71,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/promptttspp.mp3",
+          "dur": 5.77,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/off24.mp3",
+          "dur": 4.56,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/native_pocket.mp3",
+          "dur": 5.04,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/03_DSD_en_693/gt.mp3",
+          "dur": 4.71,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:DSD_en_613": {
+      "key": "instructttseval:DSD_en_613",
+      "benchmark": "instructttseval",
+      "id": "DSD_en_613",
+      "tier": "DSD",
+      "gender": "F",
+      "text": "Tell them we want to go now. We'll do a press conference in Paris.",
+      "style_prompt": "Deliver directives with an urgent tempo and a hint of European influence in the accent, using a direct approach that mirrors a slightly agitated, assertive demeanor.",
+      "ref_url": "audio_mp3/instructttseval/04_DSD_en_613/neutral_ref.mp3",
+      "ref_dur": 4.84,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/mani24.mp3",
+          "dur": 3.84,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/mani6.mp3",
+          "dur": 4.24,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/mani4.mp3",
+          "dur": 4.16,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/cv.mp3",
+          "dur": 4.12,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/emo.mp3",
+          "dur": 4.85,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/vox.mp3",
+          "dur": 3.28,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/parler.mp3",
+          "dur": 3.15,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/controlspeech_prompttts.mp3",
+          "dur": 3.28,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/controlspeech_promptstyle.mp3",
+          "dur": 3.16,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/promptttspp.mp3",
+          "dur": 4.65,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/off24.mp3",
+          "dur": 4.08,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/native_pocket.mp3",
+          "dur": 4.16,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/04_DSD_en_613/gt.mp3",
+          "dur": 3.07,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:DSD_en_797": {
+      "key": "instructttseval:DSD_en_797",
+      "benchmark": "instructttseval",
+      "id": "DSD_en_797",
+      "tier": "DSD",
+      "gender": "F",
+      "text": "Oh, I got something for you. That's from my sister.",
+      "style_prompt": "Infuse your speech with storytelling flair by articulating in a relaxed and comfortable manner. Use an unhurried pace to ensure each word is clearly enunciated, yet softly emphasize the affection that accompanies the good-humored and informal delivery.",
+      "ref_url": "audio_mp3/instructttseval/05_DSD_en_797/neutral_ref.mp3",
+      "ref_dur": 3.99,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/mani24.mp3",
+          "dur": 3.36,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/mani6.mp3",
+          "dur": 4.16,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/mani4.mp3",
+          "dur": 5.04,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/cv.mp3",
+          "dur": 3.6,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/emo.mp3",
+          "dur": 3.89,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/vox.mp3",
+          "dur": 2.88,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/parler.mp3",
+          "dur": 2.81,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/controlspeech_prompttts.mp3",
+          "dur": 2.25,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/controlspeech_promptstyle.mp3",
+          "dur": 2.6,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/promptttspp.mp3",
+          "dur": 4.41,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/off24.mp3",
+          "dur": 3.04,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/native_pocket.mp3",
+          "dur": 3.68,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/05_DSD_en_797/gt.mp3",
+          "dur": 4.22,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:RP_en_21": {
+      "key": "instructttseval:RP_en_21",
+      "benchmark": "instructttseval",
+      "id": "RP_en_21",
+      "tier": "RP",
+      "gender": "M",
+      "text": "Did they tell you to start treating? Yes! They've ignored you, they screwed up, and it's fun watching you spank them. But can we get back to the medicine?",
+      "style_prompt": "Express the determined focus of a project leader reminding colleagues of deadlines, insisting with sharp brightness and energetic cadence.",
+      "ref_url": "audio_mp3/instructttseval/06_RP_en_21/neutral_ref.mp3",
+      "ref_dur": 3.02,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/mani24.mp3",
+          "dur": 8.48,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/mani6.mp3",
+          "dur": 8.8,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/mani4.mp3",
+          "dur": 9.68,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/cv.mp3",
+          "dur": 10.2,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/emo.mp3",
+          "dur": 8.5,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/vox.mp3",
+          "dur": 9.48,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/parler.mp3",
+          "dur": 6.58,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/controlspeech_prompttts.mp3",
+          "dur": 7.0,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/controlspeech_promptstyle.mp3",
+          "dur": 7.64,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/promptttspp.mp3",
+          "dur": 8.91,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/off24.mp3",
+          "dur": 8.96,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/native_pocket.mp3",
+          "dur": 8.32,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/06_RP_en_21/gt.mp3",
+          "dur": 6.24,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:RP_en_341": {
+      "key": "instructttseval:RP_en_341",
+      "benchmark": "instructttseval",
+      "id": "RP_en_341",
+      "tier": "RP",
+      "gender": "F",
+      "text": "perfect plan, Clark. As long as the world thinks I'm crazy, no one will believe what I found out about my father, Morgan Edge.",
+      "style_prompt": "Capture the frenzy of a young detective racing against the clock, your pitch rising as fear of close failure sharpens your voice.",
+      "ref_url": "audio_mp3/instructttseval/07_RP_en_341/neutral_ref.mp3",
+      "ref_dur": 3.57,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/mani24.mp3",
+          "dur": 7.04,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/mani6.mp3",
+          "dur": 7.44,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/mani4.mp3",
+          "dur": 8.32,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/cv.mp3",
+          "dur": 9.52,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/emo.mp3",
+          "dur": 9.69,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/vox.mp3",
+          "dur": 6.28,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/parler.mp3",
+          "dur": 7.09,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/controlspeech_prompttts.mp3",
+          "dur": 5.95,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/controlspeech_promptstyle.mp3",
+          "dur": 6.56,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/promptttspp.mp3",
+          "dur": 9.29,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/off24.mp3",
+          "dur": 6.96,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/native_pocket.mp3",
+          "dur": 7.84,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/07_RP_en_341/gt.mp3",
+          "dur": 6.6,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:RP_en_720": {
+      "key": "instructttseval:RP_en_720",
+      "benchmark": "instructttseval",
+      "id": "RP_en_720",
+      "tier": "RP",
+      "gender": "F",
+      "text": "Suffer love, a good epithet. I do suffer love indeed, for I love thee against my will.",
+      "style_prompt": "Embrace the energy of a charismatic tour guide, vividly detailing the sights with precision and a theatrical flourish.",
+      "ref_url": "audio_mp3/instructttseval/08_RP_en_720/neutral_ref.mp3",
+      "ref_dur": 4.18,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/mani24.mp3",
+          "dur": 6.0,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/mani6.mp3",
+          "dur": 6.8,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/mani4.mp3",
+          "dur": 6.24,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/cv.mp3",
+          "dur": 8.36,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/emo.mp3",
+          "dur": 8.23,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/vox.mp3",
+          "dur": 5.76,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/parler.mp3",
+          "dur": 5.41,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/controlspeech_prompttts.mp3",
+          "dur": 3.99,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/controlspeech_promptstyle.mp3",
+          "dur": 4.59,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/promptttspp.mp3",
+          "dur": 6.54,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/off24.mp3",
+          "dur": 6.48,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/native_pocket.mp3",
+          "dur": 6.72,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/08_RP_en_720/gt.mp3",
+          "dur": 5.5,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:RP_en_234": {
+      "key": "instructttseval:RP_en_234",
+      "benchmark": "instructttseval",
+      "id": "RP_en_234",
+      "tier": "RP",
+      "gender": "F",
+      "text": "You are a miserable person. You barely have a job and you're completely dysfunctional when it comes to communicating with people.",
+      "style_prompt": "Enact the resolute spirit of a passionate activist confronting injustice, speaking with the undeniable urgency of conviction and anger.",
+      "ref_url": "audio_mp3/instructttseval/09_RP_en_234/neutral_ref.mp3",
+      "ref_dur": 4.83,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/mani24.mp3",
+          "dur": 7.2,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/mani6.mp3",
+          "dur": 7.2,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/mani4.mp3",
+          "dur": 7.84,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/cv.mp3",
+          "dur": 6.48,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/emo.mp3",
+          "dur": 8.97,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/vox.mp3",
+          "dur": 6.04,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/parler.mp3",
+          "dur": 6.84,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/controlspeech_prompttts.mp3",
+          "dur": 6.39,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/controlspeech_promptstyle.mp3",
+          "dur": 5.92,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/promptttspp.mp3",
+          "dur": 7.73,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/off24.mp3",
+          "dur": 6.24,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/native_pocket.mp3",
+          "dur": 6.72,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/09_RP_en_234/gt.mp3",
+          "dur": 6.58,
+          "rate_sim": false
+        }
+      ]
+    },
+    "instructttseval:RP_en_17": {
+      "key": "instructttseval:RP_en_17",
+      "benchmark": "instructttseval",
+      "id": "RP_en_17",
+      "tier": "RP",
+      "gender": "F",
+      "text": "You are a mean man, Doug Wilson. You've made rude gestures, written me nasty notes, desecrated my owls. You farted in my bag.",
+      "style_prompt": "An indignant activist unleashes rapid-fire truths about desecrated owls.",
+      "ref_url": "audio_mp3/instructttseval/10_RP_en_17/neutral_ref.mp3",
+      "ref_dur": 4.83,
+      "clips": [
+        {
+          "sys": "mani24",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/mani24.mp3",
+          "dur": 8.32,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani6",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/mani6.mp3",
+          "dur": 9.12,
+          "rate_sim": true
+        },
+        {
+          "sys": "mani4",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/mani4.mp3",
+          "dur": 8.88,
+          "rate_sim": true
+        },
+        {
+          "sys": "cv",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/cv.mp3",
+          "dur": 8.88,
+          "rate_sim": true
+        },
+        {
+          "sys": "emo",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/emo.mp3",
+          "dur": 11.24,
+          "rate_sim": true
+        },
+        {
+          "sys": "vox",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/vox.mp3",
+          "dur": 6.92,
+          "rate_sim": false
+        },
+        {
+          "sys": "parler",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/parler.mp3",
+          "dur": 10.04,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_prompttts",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/controlspeech_prompttts.mp3",
+          "dur": 6.32,
+          "rate_sim": false
+        },
+        {
+          "sys": "controlspeech_promptstyle",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/controlspeech_promptstyle.mp3",
+          "dur": 7.12,
+          "rate_sim": false
+        },
+        {
+          "sys": "promptttspp",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/promptttspp.mp3",
+          "dur": 10.34,
+          "rate_sim": false
+        },
+        {
+          "sys": "off24",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/off24.mp3",
+          "dur": 9.28,
+          "rate_sim": true
+        },
+        {
+          "sys": "native_pocket",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/native_pocket.mp3",
+          "dur": 8.4,
+          "rate_sim": true
+        },
+        {
+          "sys": "gt",
+          "url": "audio_mp3/instructttseval/10_RP_en_17/gt.mp3",
+          "dur": 8.74,
+          "rate_sim": false
+        }
+      ]
+    }
+  },
+  "systems": {
+    "gt": "Ground Truth",
+    "mani24": "ManiTTS-24L (Ours)",
+    "mani6": "ManiTTS-6L (Ours)",
+    "mani4": "ManiTTS-4L (Ours)",
+    "cv": "Fun-CosyVoice3-0.5B-2512",
+    "emo": "EmoVoice (0.5B)",
+    "vox": "VoxInstruct",
+    "parler": "Parler-TTS Mini",
+    "controlspeech_prompttts": "ControlSpeech-PromptTTS",
+    "controlspeech_promptstyle": "ControlSpeech-PromptStyle",
+    "promptttspp": "PromptTTS++",
+    "off24": "ManiTTS-24L Style-Off",
+    "native_pocket": "Native Pocket-TTS 6L"
+  },
+  "sim_mos_systems": [
+    "cv",
+    "emo",
+    "mani24",
+    "mani4",
+    "mani6",
+    "native_pocket",
+    "off24"
+  ]
+}

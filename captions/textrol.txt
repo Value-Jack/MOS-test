@@ -1,0 +1,49 @@
+[01] textrol_0252
+Emotion: angry | Gender: F | Pitch: high | Speed: normal | Energy: normal
+Text: All this have we won by our labor.
+Style Instruction: Speaking at a regular pace, her wrathful pitch is high.
+
+[02] textrol_0583
+Emotion: surprised | Gender: F | Pitch: high | Speed: normal | Energy: normal
+Text: All this have we won by our labor.
+Style Instruction: A startled female treble engages in dialogue at a standard speaking speed.
+
+[03] textrol_0444
+Emotion: angry | Gender: F | Pitch: high | Speed: low | Energy: normal
+Text: No admits except on party business.
+Style Instruction: Her pitch is elevated as she speaks slowly, her wrathful energy level remaining normal.
+
+[04] textrol_0236
+Emotion: angry | Gender: M | Pitch: normal | Speed: high | Energy: normal
+Text: I make her quite nervous at times.
+Style Instruction: Speaking rapidly with a normal pitch, the mad male communicator emanates a hint of regular energy.
+
+[05] textrol_0434
+Emotion: angry | Gender: M | Pitch: high | Speed: normal | Energy: high
+Text: Yeah, I miss her.
+Style Instruction: Displaying high energy, the enraged male speaker's voice adopts a high pitch during conversation.
+
+[06] textrol_0385
+Emotion: happy | Gender: M | Pitch: high | Speed: normal | Energy: low
+Text: Hannibal come see you.
+Style Instruction: With a high pitch, the joyful male speaker's words resonated at a regular speaking speed, carrying a touch of low energy.
+
+[07] textrol_0588
+Emotion: sad | Gender: M | Pitch: low | Speed: low | Energy: low
+Text: Who an impetuous boy he is!
+Style Instruction: The downcast male voice resonated with a deep, low-pitched tone, its slow speaking speed reflecting a profound lack of energy.
+
+[08] textrol_0251
+Emotion: surprised | Gender: M | Pitch: high | Speed: normal | Energy: normal
+Text: who What am I, a racer, son of god.
+Style Instruction: Speaking at a moderate speed, the shocked man employs a high-pitched voice with a hint of normal energy.
+
+[09] textrol_0225
+Emotion: sad | Gender: M | Pitch: low | Speed: normal | Energy: low
+Text: this turn goes to a hill.
+Style Instruction: The disconsolate man's voice exhibits a deep tone, maintaining a regular speaking pace, yet conveying a subdued energy.
+
+[10] textrol_0232
+Emotion: neutral | Gender: F | Pitch: high | Speed: normal | Energy: low
+Text: Nancy is not sure how she feels.
+Style Instruction: A woman's subdued utterance maintains a high key.

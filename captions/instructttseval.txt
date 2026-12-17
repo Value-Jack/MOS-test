@@ -1,0 +1,49 @@
+[01] DSD_en_585
+Tier: DSD | Neutral Ref Gender: M | Words: 29
+Text: Look to your file, you've got a very good case. Make an appeal, let the justice system take its course. Men in wigs showing off in carts isn't justice.
+Style Instruction: Channel an outspoken style that resonates with frustration, blending intense emotion with a commanding presence that captivates the audience.
+
+[02] DSD_en_84
+Tier: DSD | Neutral Ref Gender: M | Words: 12
+Text: Woo! Yeah, baby. Yeah. That's what I'm talking about right there. Yeah.
+Style Instruction: Burst forth with enthusiasm, infusing your tone with a bright and forceful character, while keeping a high and assertive volume that mirrors your overall lively and cheerful personality.
+
+[03] DSD_en_693
+Tier: DSD | Neutral Ref Gender: M | Words: 17
+Text: It is. Honey, if you would have been there, you would have said to get the hibachi.
+Style Instruction: Starting with an emphatic male voice, encapsulate the East Coast American accent through assertive speech, gradually increasing your pace to convey persuasive fluency.
+
+[04] DSD_en_613
+Tier: DSD | Neutral Ref Gender: F | Words: 14
+Text: Tell them we want to go now. We'll do a press conference in Paris.
+Style Instruction: Deliver directives with an urgent tempo and a hint of European influence in the accent, using a direct approach that mirrors a slightly agitated, assertive demeanor.
+
+[05] DSD_en_797
+Tier: DSD | Neutral Ref Gender: F | Words: 10
+Text: Oh, I got something for you. That's from my sister.
+Style Instruction: Infuse your speech with storytelling flair by articulating in a relaxed and comfortable manner. Use an unhurried pace to ensure each word is clearly enunciated, yet softly emphasize the affection that accompanies the good-humored and informal delivery.
+
+[06] RP_en_21
+Tier: RP | Neutral Ref Gender: M | Words: 29
+Text: Did they tell you to start treating? Yes! They've ignored you, they screwed up, and it's fun watching you spank them. But can we get back to the medicine?
+Style Instruction: Express the determined focus of a project leader reminding colleagues of deadlines, insisting with sharp brightness and energetic cadence.
+
+[07] RP_en_341
+Tier: RP | Neutral Ref Gender: F | Words: 24
+Text: perfect plan, Clark. As long as the world thinks I'm crazy, no one will believe what I found out about my father, Morgan Edge.
+Style Instruction: Capture the frenzy of a young detective racing against the clock, your pitch rising as fear of close failure sharpens your voice.
+
+[08] RP_en_720
+Tier: RP | Neutral Ref Gender: F | Words: 17
+Text: Suffer love, a good epithet. I do suffer love indeed, for I love thee against my will.
+Style Instruction: Embrace the energy of a charismatic tour guide, vividly detailing the sights with precision and a theatrical flourish.
+
+[09] RP_en_234
+Tier: RP | Neutral Ref Gender: F | Words: 21
+Text: You are a miserable person. You barely have a job and you're completely dysfunctional when it comes to communicating with people.
+Style Instruction: Enact the resolute spirit of a passionate activist confronting injustice, speaking with the undeniable urgency of conviction and anger.
+
+[10] RP_en_17
+Tier: RP | Neutral Ref Gender: F | Words: 23
+Text: You are a mean man, Doug Wilson. You've made rude gestures, written me nasty notes, desecrated my owls. You farted in my bag.
+Style Instruction: An indignant activist unleashes rapid-fire truths about desecrated owls.

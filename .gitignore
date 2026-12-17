@@ -1,0 +1,9 @@
+# Keep heavy raw WAVs local; Cloudflare Pages serves compressed public/audio_mp3/ (~18 MB)
+audio/
+.wrangler/
+__pycache__/
+*.pyc
+.DS_Store
+mos_results_*.json
+mos_ratings_*.csv
+mos_backup_*.json
