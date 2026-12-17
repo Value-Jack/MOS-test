@@ -82,7 +82,7 @@
     }
 
     fillTable('textrol', 'tb-textrol', false);
-    fillTable('instructttseval', 'tb-instruct', true);
+    fillTable('instructttseval', 'tb-instruct', false);
 
     const rtb = $('tb-recent');
     rtb.innerHTML = '';

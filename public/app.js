@@ -9,7 +9,6 @@
       rubrics: [
         ['N-MOS（自然度与音质）', '语音是否自然流畅、清晰、像真人说话，有无机械杂音、吞字、错读或怪异停顿。'],
         ['S-MOS（风格指令符合度）', '是否准确、生动地表现出「风格指令」要求的情绪、性别、音高、语速、音量或角色语气。'],
-        ['Sim-MOS（音色相似度，部分题目）', '仅在带「参考原声」的题目中出现：合成语音的说话人音色与顶部中性参考原声是否像同一个人（忽略情绪变化）。'],
       ],
       legend: '评分刻度：1 = 很差 (Bad) · 2 = 较差 (Poor) · 3 = 一般 (Fair) · 4 = 较好 (Good) · 5 = 极好 (Excellent)',
       lblName: '用户名（必填）',
@@ -69,7 +68,6 @@
       rubrics: [
         ['N-MOS (Naturalness & Quality)', 'How natural, fluent, clear, and human-like the speech sounds, free of robotic artifacts, glitches, or mispronunciations.'],
         ['S-MOS (Style Instruction Adherence)', 'How accurately and vividly the speech follows the requested emotion, gender, pitch, speed, energy, or role/persona in the Style Instruction.'],
-        ['Sim-MOS (Speaker Similarity, selected clips)', 'Shown on neutral-reference items: how closely the speaker identity matches the Neutral Reference clip at the top (ignoring emotion/style differences).'],
       ],
       legend: 'Scale: 1 = Bad · 2 = Poor · 3 = Fair · 4 = Good · 5 = Excellent',
       lblName: 'Username (required)',
@@ -209,9 +207,7 @@
   function isSlotComplete(page, clip) {
     const r = state.ratings[clip.slot_id];
     if (!r) return false;
-    if (!r.n_mos || !r.s_mos) return false;
-    if (clip.rate_sim && !r.sim_mos) return false;
-    return true;
+    return !!(r.n_mos && r.s_mos);
   }
 
   function totalDoneCount() {
@@ -299,40 +295,11 @@
     $('prev-btn').disabled = state.page_idx === 0;
     $('next-btn').textContent = isLast ? t.submitBtn : t.nextBtn;
 
-    // Reference audio box (InstructTTSEval only)
+    // Reference audio box hidden (Sim-MOS disabled)
     const refBox = $('t-ref-box');
     const refAudio = $('t-ref-audio');
-    if (item.ref_url) {
-      refBox.classList.remove('hidden');
-      refAudio.src = item.ref_url;
-      const updateRefStatus = () => {
-        const played = !!state.ref_played[page.item_key];
-        $('t-ref-status').textContent = played ? t.refDone : t.refNeed;
-        $('t-ref-status').className = played ? 'pill ok' : 'pill warn';
-      };
-      updateRefStatus();
-      refAudio.onplay = () => stopCurrentAudio(refAudio);
-      refAudio.ontimeupdate = () => {
-        const threshold = Math.min(1.0, (refAudio.duration || 2) * 0.45);
-        if (!state.ref_played[page.item_key] && refAudio.currentTime >= threshold) {
-          state.ref_played[page.item_key] = true;
-          saveState();
-          updateRefStatus();
-          refreshClipLocks();
-        }
-      };
-      refAudio.onended = () => {
-        if (!state.ref_played[page.item_key]) {
-          state.ref_played[page.item_key] = true;
-          saveState();
-          updateRefStatus();
-          refreshClipLocks();
-        }
-      };
-    } else {
-      refBox.classList.add('hidden');
-      refAudio.removeAttribute('src');
-    }
+    refBox.classList.add('hidden');
+    refAudio.removeAttribute('src');
 
     const listEl = $('clip-list');
     listEl.innerHTML = '';
@@ -402,18 +369,14 @@
       rowsWrap.className = 'rate-rows';
 
       const dims = [
-        ['n_mos', t.nLabel, false],
-        ['s_mos', t.sLabel, false],
+        ['n_mos', t.nLabel],
+        ['s_mos', t.sLabel],
       ];
-      if (clip.rate_sim) {
-        dims.push(['sim_mos', t.simLabel, true]);
-      }
 
-      for (const [dimKey, label, needsRef] of dims) {
+      for (const [dimKey, label] of dims) {
         const row = document.createElement('div');
         row.className = 'rate-row';
         row.dataset.slotId = clip.slot_id;
-        row.dataset.needsRef = needsRef ? '1' : '0';
 
         const lbl = document.createElement('span');
         lbl.className = 'rate-label';
@@ -453,12 +416,9 @@
   }
 
   function refreshClipLocks() {
-    const page = state.pages[state.page_idx];
-    const refPlayed = !config.items[page.item_key].ref_url || !!state.ref_played[page.item_key];
     for (const row of $('clip-list').querySelectorAll('.rate-row')) {
       const rec = state.ratings[row.dataset.slotId];
-      const needsRef = row.dataset.needsRef === '1';
-      const unlocked = !!(rec && rec.unlocked) && (!needsRef || refPlayed);
+      const unlocked = !!(rec && rec.unlocked);
       row.classList.toggle('locked', !unlocked);
       for (const b of row.querySelectorAll('.score-btn')) {
         b.disabled = !unlocked;
@@ -540,7 +500,7 @@
           display_order: clip.display_order,
           n_mos: rec.n_mos,
           s_mos: rec.s_mos,
-          sim_mos: clip.rate_sim ? rec.sim_mos : null,
+          sim_mos: null,
           play_count: rec.play_count || 0,
           played_sec: rec.played_sec || 0,
         });
