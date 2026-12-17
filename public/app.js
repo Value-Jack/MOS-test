@@ -29,6 +29,12 @@
       clipCount: (done, total) => `本句已完成 ${done} / ${total} 条`,
       thAudio: '候选音频',
       thProgress: (done, total) => `本句已评 ${done} / ${total}`,
+      bufLoading: (ready, total) => `缓冲中 ${ready}/${total}`,
+      bufReady: '✓ 音频已就绪',
+      bufPartial: (ready, total) => `已缓冲 ${ready}/${total}`,
+      clipLoading: '缓冲中...',
+      clipTapAgain: '点此播放',
+      clipFailed: '点此重试',
       thNDesc: '自然度与音质',
       thSDesc: '风格指令符合度',
       selectPh: '请选择',
@@ -95,6 +101,12 @@
       clipCount: (done, total) => `Rated ${done} / ${total} on this page`,
       thAudio: 'Audio Samples',
       thProgress: (done, total) => `Rated ${done} / ${total}`,
+      bufLoading: (ready, total) => `Buffering ${ready}/${total}`,
+      bufReady: '✓ Ready',
+      bufPartial: (ready, total) => `Buffered ${ready}/${total}`,
+      clipLoading: 'Loading...',
+      clipTapAgain: 'Tap to play',
+      clipFailed: 'Tap to retry',
       thNDesc: 'Naturalness & Quality',
       thSDesc: 'Style Match',
       selectPh: 'Select',
@@ -140,8 +152,19 @@
 
   let config = null;
   let state = null;
-  let currentAudio = null;
   let lastPayload = null;
+
+  // Single shared audio player + in-memory Blob URL cache to eliminate
+  // multi-<audio> connection stalls and Cloudflare Pages Range-200 issues.
+  const sharedAudio = new Audio();
+  sharedAudio.preload = 'auto';
+  const audioBlobCache = new Map();
+  const audioFetchInflight = new Map();
+  let preloadGen = 0;
+  let playRequestId = 0;
+  let activeCtrl = null;
+  let mountedCtrls = [];
+  let rafId = null;
 
   function seededRng(seedStr) {
     let h = 2166136261 >>> 0;
@@ -278,19 +301,354 @@
     $('top-progress').textContent = done > 0 ? t.topProgress(done, total) : t.topWelcome;
   }
 
-  function stopCurrentAudio(exceptEl) {
-    if (currentAudio && currentAudio !== exceptEl && !currentAudio.paused) {
-      currentAudio.pause();
-    }
-    currentAudio = exceptEl || null;
-  }
-
   const ICON_PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>';
   const ICON_PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>';
+  const ICON_SPINNER = '<svg class="spin-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>';
+  const ICON_RETRY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
   const ICON_VOL = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
   const ICON_MUTE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
 
-  let waveDrawers = [];
+  function stopRaf() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function tickActive() {
+    if (activeCtrl && activeCtrl.mounted) {
+      activeCtrl.redraw();
+      if (!sharedAudio.paused && !sharedAudio.ended) {
+        rafId = requestAnimationFrame(tickActive);
+        return;
+      }
+    }
+    rafId = null;
+  }
+
+  function stopCurrentAudio() {
+    playRequestId++;
+    stopRaf();
+    try {
+      if (!sharedAudio.paused) sharedAudio.pause();
+    } catch {}
+    if (activeCtrl) {
+      activeCtrl.loading = false;
+      if (activeCtrl.mounted && !activeCtrl.failed) {
+        activeCtrl.setBtnState('idle');
+        activeCtrl.redraw();
+      }
+      activeCtrl = null;
+    }
+  }
+
+  function evictAudioBlob(url) {
+    const old = audioBlobCache.get(url);
+    if (old) {
+      try { URL.revokeObjectURL(old); } catch {}
+      audioBlobCache.delete(url);
+    }
+  }
+
+  function sleepMs(ms) {
+    return new Promise((r) => setTimeout(r, ms));
+  }
+
+  async function fetchAudioBlobWithRetry(url, maxAttempts = 4) {
+    let lastErr = null;
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ac ? setTimeout(() => ac.abort(), 10000) : null;
+      try {
+        const reqUrl = attempt === 0
+          ? url
+          : `${url}${url.includes('?') ? '&' : '?'}_r=${attempt}_${Date.now()}`;
+        const resp = await fetch(reqUrl, {
+          signal: ac ? ac.signal : undefined,
+          cache: attempt === 0 ? 'force-cache' : 'no-store',
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const ct = (resp.headers.get('content-type') || '').toLowerCase();
+        if (ct.includes('text/html')) throw new Error('Unexpected HTML response');
+        const blob = await resp.blob();
+        if (!blob || blob.size < 512) throw new Error('Empty audio payload');
+        const blobUrl = URL.createObjectURL(blob);
+        audioBlobCache.set(url, blobUrl);
+        return blobUrl;
+      } catch (err) {
+        lastErr = err;
+        if (attempt < maxAttempts - 1) {
+          await sleepMs(320 * Math.pow(2, attempt));
+        }
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+    throw lastErr || new Error('Audio download failed');
+  }
+
+  function ensureAudioBlob(url) {
+    if (audioBlobCache.has(url)) return Promise.resolve(audioBlobCache.get(url));
+    if (audioFetchInflight.has(url)) return audioFetchInflight.get(url);
+    const p = fetchAudioBlobWithRetry(url).finally(() => {
+      audioFetchInflight.delete(url);
+    });
+    audioFetchInflight.set(url, p);
+    return p;
+  }
+
+  function updateBufferPill(urls, doneAll) {
+    const el = $('th-buffer');
+    if (!el) return;
+    const t = T();
+    const ready = urls.filter((u) => audioBlobCache.has(u)).length;
+    const total = urls.length;
+    el.classList.remove('hidden', 'loading', 'ready');
+    if (ready >= total && total > 0) {
+      el.classList.add('ready');
+      el.textContent = t.bufReady;
+    } else if (!doneAll) {
+      el.classList.add('loading');
+      el.textContent = t.bufLoading(ready, total);
+    } else {
+      el.textContent = t.bufPartial(ready, total);
+    }
+  }
+
+  async function preloadCurrentAndNextPage(currUrls, nextUrls, gen) {
+    updateBufferPill(currUrls, false);
+
+    // Phase 1: preload current page with bounded concurrency (3) to avoid burst resets
+    let idx = 0;
+    const workerCount = Math.min(3, currUrls.length);
+    const workers = Array.from({ length: workerCount }, async () => {
+      while (gen === preloadGen) {
+        const i = idx++;
+        if (i >= currUrls.length) break;
+        const u = currUrls[i];
+        if (!audioBlobCache.has(u)) {
+          try {
+            await ensureAudioBlob(u);
+          } catch {
+            // Leave uncached; user click will retry on demand
+          }
+        }
+        if (gen === preloadGen) updateBufferPill(currUrls, false);
+      }
+    });
+    await Promise.all(workers);
+    if (gen !== preloadGen) return;
+    updateBufferPill(currUrls, true);
+
+    // Phase 2: quietly warm up next page in background (concurrency = 2)
+    if (!nextUrls || !nextUrls.length) return;
+    let nIdx = 0;
+    const nextWorkers = Array.from({ length: Math.min(2, nextUrls.length) }, async () => {
+      while (gen === preloadGen) {
+        const i = nIdx++;
+        if (i >= nextUrls.length) break;
+        const u = nextUrls[i];
+        if (!audioBlobCache.has(u)) {
+          try {
+            await ensureAudioBlob(u);
+          } catch {
+            // Ignore background prefetch failures
+          }
+        }
+      }
+    });
+    await Promise.all(nextWorkers);
+  }
+
+  function startSharedPlay(ctrl, srcUrl, loadedKey, seekRatio, isFallback = false) {
+    const sameLoaded = sharedAudio.dataset.loadedUrl === loadedKey && sharedAudio.readyState >= 1;
+    ctrl.pendingSeekRatio = null;
+    ctrl.pendingSeekTime = null;
+
+    if (!sameLoaded) {
+      sharedAudio.src = srcUrl;
+      sharedAudio.dataset.loadedUrl = loadedKey;
+      if (seekRatio !== null) {
+        ctrl.pendingSeekRatio = seekRatio;
+      } else if (!ctrl.ended && ctrl.currentTime > 0 && ctrl.currentTime < ctrl.getDur() - 0.1) {
+        ctrl.pendingSeekTime = ctrl.currentTime;
+      }
+    } else {
+      const d = ctrl.getDur();
+      if (seekRatio !== null && d > 0) {
+        sharedAudio.currentTime = Math.max(0, Math.min(d - 0.02, seekRatio * d));
+        ctrl.ended = false;
+      } else if (ctrl.ended || sharedAudio.ended || (d > 0 && sharedAudio.currentTime >= d - 0.08)) {
+        sharedAudio.currentTime = 0;
+        ctrl.currentTime = 0;
+        ctrl.ended = false;
+      }
+    }
+    sharedAudio.muted = ctrl.muted;
+
+    const myReqId = playRequestId;
+    const playPromise = sharedAudio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch((err) => {
+        if (myReqId !== playRequestId || activeCtrl !== ctrl || !ctrl.mounted) return;
+        const name = (err && err.name) || '';
+        if (name === 'AbortError') return;
+        if (name === 'NotAllowedError') {
+          ctrl.loading = false;
+          ctrl.setBtnState('idle');
+          ctrl.timeLbl.className = 'time-label loading';
+          ctrl.timeLbl.textContent = T().clipTapAgain;
+          return;
+        }
+        if (!isFallback) {
+          evictAudioBlob(ctrl.url);
+          sharedAudio.dataset.loadedUrl = '';
+          const fbUrl = `${ctrl.url}${ctrl.url.includes('?') ? '&' : '?'}_fb=${Date.now()}`;
+          startSharedPlay(ctrl, fbUrl, fbUrl, seekRatio, true);
+          return;
+        }
+        ctrl.loading = false;
+        ctrl.failed = true;
+        ctrl.setBtnState('error');
+      });
+    }
+  }
+
+  async function playRow(ctrl, seekRatio = null) {
+    if (!ctrl || !ctrl.mounted) return;
+
+    // Toggle pause when clicking Play on the currently playing row
+    if (activeCtrl === ctrl && seekRatio === null && !ctrl.loading && !sharedAudio.paused) {
+      sharedAudio.pause();
+      return;
+    }
+
+    // Ignore duplicate click while this same row is already buffering
+    if (activeCtrl === ctrl && ctrl.loading && seekRatio === null) {
+      return;
+    }
+
+    // Stop any other active row
+    if (activeCtrl && activeCtrl !== ctrl) {
+      stopCurrentAudio();
+    } else {
+      playRequestId++;
+      stopRaf();
+    }
+
+    const myReqId = playRequestId;
+    activeCtrl = ctrl;
+    ctrl.failed = false;
+
+    // Fast path: already buffered in memory -> play synchronously inside click gesture
+    if (audioBlobCache.has(ctrl.url)) {
+      ctrl.loading = false;
+      startSharedPlay(ctrl, audioBlobCache.get(ctrl.url), ctrl.url, seekRatio, false);
+      return;
+    }
+
+    // Slow path: priority fetch now with clear spinner feedback
+    ctrl.loading = true;
+    ctrl.setBtnState('loading');
+    try {
+      const blobUrl = await ensureAudioBlob(ctrl.url);
+      if (myReqId !== playRequestId || activeCtrl !== ctrl || !ctrl.mounted) return;
+      ctrl.loading = false;
+      startSharedPlay(ctrl, blobUrl, ctrl.url, seekRatio, false);
+    } catch {
+      if (myReqId !== playRequestId || activeCtrl !== ctrl || !ctrl.mounted) return;
+      ctrl.loading = false;
+      ctrl.failed = true;
+      ctrl.setBtnState('error');
+    }
+  }
+
+  sharedAudio.addEventListener('loadedmetadata', () => {
+    if (!activeCtrl || !activeCtrl.mounted) return;
+    if (Number.isFinite(sharedAudio.duration) && sharedAudio.duration > 0) {
+      activeCtrl.duration = sharedAudio.duration;
+    }
+    const d = activeCtrl.getDur();
+    if (activeCtrl.pendingSeekRatio !== null && d > 0) {
+      const target = Math.max(0, Math.min(d - 0.02, activeCtrl.pendingSeekRatio * d));
+      activeCtrl.pendingSeekRatio = null;
+      try { sharedAudio.currentTime = target; } catch {}
+    } else if (activeCtrl.pendingSeekTime !== null && d > 0) {
+      const target = Math.max(0, Math.min(d - 0.02, activeCtrl.pendingSeekTime));
+      activeCtrl.pendingSeekTime = null;
+      try { sharedAudio.currentTime = target; } catch {}
+    }
+    activeCtrl.redraw();
+  });
+
+  sharedAudio.addEventListener('play', () => {
+    if (!activeCtrl || !activeCtrl.mounted) return;
+    activeCtrl.loading = false;
+    activeCtrl.failed = false;
+    activeCtrl.ended = false;
+    activeCtrl.setBtnState('playing');
+    activeCtrl.rec.play_count = (activeCtrl.rec.play_count || 0) + 1;
+    activeCtrl.lastTime = sharedAudio.currentTime || 0;
+    saveState();
+    stopRaf();
+    rafId = requestAnimationFrame(tickActive);
+  });
+
+  sharedAudio.addEventListener('pause', () => {
+    stopRaf();
+    if (!activeCtrl || !activeCtrl.mounted) return;
+    if (!sharedAudio.ended) {
+      activeCtrl.currentTime = sharedAudio.currentTime || 0;
+    }
+    if (!activeCtrl.loading && !activeCtrl.failed) {
+      activeCtrl.setBtnState('idle');
+      activeCtrl.redraw();
+    }
+  });
+
+  sharedAudio.addEventListener('timeupdate', () => {
+    if (!activeCtrl || !activeCtrl.mounted) return;
+    const ct = sharedAudio.currentTime || 0;
+    activeCtrl.currentTime = ct;
+    const dt = ct - activeCtrl.lastTime;
+    if (dt > 0 && dt < 1.5) {
+      activeCtrl.rec.played_sec = Number(((activeCtrl.rec.played_sec || 0) + dt).toFixed(2));
+    }
+    activeCtrl.lastTime = ct;
+    const threshold = Math.min(0.8, (activeCtrl.getDur() || 2) * 0.45);
+    if (!activeCtrl.rec.unlocked && ct >= threshold) {
+      activeCtrl.rec.unlocked = true;
+      saveState();
+      refreshClipLocks();
+    }
+  });
+
+  sharedAudio.addEventListener('ended', () => {
+    stopRaf();
+    if (!activeCtrl || !activeCtrl.mounted) return;
+    activeCtrl.currentTime = 0;
+    activeCtrl.ended = true;
+    activeCtrl.setBtnState('idle');
+    if (!activeCtrl.rec.unlocked) {
+      activeCtrl.rec.unlocked = true;
+      saveState();
+      refreshClipLocks();
+    }
+    const d = activeCtrl.getDur();
+    drawWaveform(activeCtrl.canvas, activeCtrl.peaks, 1);
+    activeCtrl.timeLbl.className = 'time-label';
+    activeCtrl.timeLbl.textContent = `${fmtTime(d)} / ${fmtTime(d)}`;
+  });
+
+  sharedAudio.addEventListener('error', () => {
+    stopRaf();
+    if (!activeCtrl || !activeCtrl.mounted || !sharedAudio.dataset.loadedUrl) return;
+    evictAudioBlob(activeCtrl.url);
+    sharedAudio.dataset.loadedUrl = '';
+    activeCtrl.loading = false;
+    activeCtrl.failed = true;
+    activeCtrl.setBtnState('error');
+  });
 
   function fmtTime(sec) {
     const s = Math.max(0, Math.round(Number.isFinite(sec) ? sec : 0));
@@ -333,10 +691,14 @@
   }
 
   window.addEventListener('resize', () => {
-    for (const fn of waveDrawers) fn();
+    for (const ctrl of mountedCtrls) ctrl.redraw();
   });
 
   function renderTask() {
+    stopCurrentAudio();
+    for (const c of mountedCtrls) c.mounted = false;
+    mountedCtrls = [];
+
     const t = T();
     $('brand-title').textContent = t.brand;
     $('lang-btn').textContent = t.switchLang;
@@ -371,10 +733,13 @@
 
     const listEl = $('clip-list');
     listEl.innerHTML = '';
-    waveDrawers = [];
+
+    const currUrls = [];
 
     page.clips.forEach((clip, idx) => {
       const liveClip = item.clips.find((x) => x.sys === clip.sys) || clip;
+      const clipUrl = liveClip.url || clip.url;
+      currUrls.push(clipUrl);
       const peaks = Array.isArray(liveClip.peaks) && liveClip.peaks.length ? liveClip.peaks : new Array(56).fill(35);
       const fallbackDur = liveClip.dur || clip.dur || 0;
 
@@ -427,112 +792,91 @@
       volBtn.setAttribute('aria-label', 'Mute / Unmute');
       playerCell.appendChild(volBtn);
 
-      const audio = document.createElement('audio');
-      audio.className = 'native-audio';
-      audio.preload = 'metadata';
-      audio.src = liveClip.url || clip.url;
-      playerCell.appendChild(audio);
-
-      let rafId = null;
-      let lastTime = 0;
-
-      const getDur = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : fallbackDur);
-      const redraw = () => {
-        const d = getDur();
-        const prog = d > 0 ? Math.max(0, Math.min(1, audio.currentTime / d)) : 0;
-        drawWaveform(canvas, peaks, prog);
-        timeLbl.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(d)}`;
+      const ctrl = {
+        url: clipUrl,
+        clip,
+        rec,
+        peaks,
+        fallbackDur,
+        duration: fallbackDur,
+        currentTime: 0,
+        lastTime: 0,
+        muted: false,
+        loading: false,
+        failed: false,
+        ended: false,
+        mounted: true,
+        pendingSeekRatio: null,
+        pendingSeekTime: null,
+        playBtn,
+        canvas,
+        timeLbl,
+        volBtn,
+        rowEl,
+        getDur() {
+          return this.duration > 0 ? this.duration : this.fallbackDur;
+        },
+        setBtnState(mode) {
+          playBtn.classList.remove('playing', 'loading', 'error');
+          timeLbl.classList.remove('loading', 'err');
+          if (mode === 'playing') {
+            playBtn.classList.add('playing');
+            playBtn.innerHTML = ICON_PAUSE;
+          } else if (mode === 'loading') {
+            playBtn.classList.add('loading');
+            playBtn.innerHTML = ICON_SPINNER;
+            timeLbl.classList.add('loading');
+            timeLbl.textContent = T().clipLoading;
+          } else if (mode === 'error') {
+            playBtn.classList.add('error');
+            playBtn.innerHTML = ICON_RETRY;
+            timeLbl.classList.add('err');
+            timeLbl.textContent = T().clipFailed;
+          } else {
+            playBtn.innerHTML = ICON_PLAY;
+          }
+        },
+        redraw() {
+          const d = this.getDur();
+          if (this.loading || this.failed) {
+            drawWaveform(canvas, peaks, 0);
+            return;
+          }
+          if (this.ended) {
+            drawWaveform(canvas, peaks, 1);
+            timeLbl.textContent = `${fmtTime(d)} / ${fmtTime(d)}`;
+            return;
+          }
+          const ct = activeCtrl === this && sharedAudio.dataset.loadedUrl === this.url
+            ? (sharedAudio.currentTime || 0)
+            : this.currentTime;
+          const prog = d > 0 ? Math.max(0, Math.min(1, ct / d)) : 0;
+          drawWaveform(canvas, peaks, prog);
+          timeLbl.textContent = `${fmtTime(ct)} / ${fmtTime(d)}`;
+        },
       };
-      waveDrawers.push(redraw);
+      mountedCtrls.push(ctrl);
 
-      const stopRaf = () => {
-        if (rafId !== null) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      };
-      const tick = () => {
-        redraw();
-        if (!audio.paused && !audio.ended) {
-          rafId = requestAnimationFrame(tick);
-        } else {
-          rafId = null;
-        }
-      };
-
-      audio.addEventListener('loadedmetadata', redraw);
       playBtn.addEventListener('click', () => {
-        if (audio.paused) {
-          stopCurrentAudio(audio);
-          audio.play().catch(() => {});
-        } else {
-          audio.pause();
-        }
+        playRow(ctrl, null);
+      });
+
+      timeLbl.addEventListener('click', () => {
+        if (ctrl.failed) playRow(ctrl, null);
       });
 
       waveWrap.addEventListener('click', (e) => {
         const rect = waveWrap.getBoundingClientRect();
         const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        const d = getDur();
-        if (d > 0) {
-          audio.currentTime = ratio * d;
-          redraw();
-        }
-        if (audio.paused) {
-          stopCurrentAudio(audio);
-          audio.play().catch(() => {});
-        }
+        playRow(ctrl, ratio);
       });
 
       volBtn.addEventListener('click', () => {
-        audio.muted = !audio.muted;
-        volBtn.innerHTML = audio.muted ? ICON_MUTE : ICON_VOL;
-      });
-
-      audio.addEventListener('play', () => {
-        stopCurrentAudio(audio);
-        playBtn.innerHTML = ICON_PAUSE;
-        playBtn.classList.add('playing');
-        rec.play_count = (rec.play_count || 0) + 1;
-        lastTime = audio.currentTime || 0;
-        saveState();
-        stopRaf();
-        rafId = requestAnimationFrame(tick);
-      });
-
-      audio.addEventListener('pause', () => {
-        playBtn.innerHTML = ICON_PLAY;
-        playBtn.classList.remove('playing');
-        stopRaf();
-        redraw();
-      });
-
-      audio.addEventListener('timeupdate', () => {
-        const dt = audio.currentTime - lastTime;
-        if (dt > 0 && dt < 1.5) {
-          rec.played_sec = Number(((rec.played_sec || 0) + dt).toFixed(2));
+        ctrl.muted = !ctrl.muted;
+        volBtn.innerHTML = ctrl.muted ? ICON_MUTE : ICON_VOL;
+        if (activeCtrl === ctrl) {
+          sharedAudio.muted = ctrl.muted;
         }
-        lastTime = audio.currentTime;
-        const threshold = Math.min(0.8, (getDur() || 2) * 0.45);
-        if (!rec.unlocked && audio.currentTime >= threshold) {
-          rec.unlocked = true;
-          saveState();
-          refreshClipLocks();
-        }
-      });
-
-      audio.addEventListener('ended', () => {
-        playBtn.innerHTML = ICON_PLAY;
-        playBtn.classList.remove('playing');
-        stopRaf();
-        if (!rec.unlocked) {
-          rec.unlocked = true;
-          saveState();
-          refreshClipLocks();
-        }
-        const d = getDur();
-        drawWaveform(canvas, peaks, 1);
-        timeLbl.textContent = `${fmtTime(d)} / ${fmtTime(d)}`;
       });
 
       rowEl.appendChild(playerCell);
@@ -589,9 +933,21 @@
     refreshClipLocks();
     updatePageProgress();
     requestAnimationFrame(() => {
-      for (const fn of waveDrawers) fn();
+      for (const ctrl of mountedCtrls) ctrl.redraw();
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Preload current page (bounded concurrency) + warm up next page in background
+    const nextPage = state.pages[state.page_idx + 1];
+    const nextUrls = nextPage
+      ? nextPage.clips.map((c) => {
+          const nextItem = config.items[nextPage.item_key];
+          const live = nextItem && nextItem.clips.find((x) => x.sys === c.sys);
+          return (live && live.url) || c.url;
+        })
+      : [];
+    const gen = ++preloadGen;
+    preloadCurrentAndNextPage(currUrls, nextUrls, gen);
   }
 
   function refreshClipLocks() {
@@ -817,7 +1173,7 @@
   }
 
   async function boot() {
-    const resp = await fetch('./test_config.json');
+    const resp = await fetch('./test_config.json?v=20261217b');
     config = await resp.json();
 
     const saved = loadSavedState();

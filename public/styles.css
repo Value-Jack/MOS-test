@@ -362,6 +362,49 @@ p { margin: 8px 0; }
 .play-btn.pulse-hint {
   box-shadow: 0 0 0 5px rgba(230, 138, 0, 0.32);
 }
+.play-btn.loading {
+  background: #2f9688;
+  cursor: wait;
+}
+.play-btn.error {
+  background: #c93b2b;
+}
+.play-btn.error:hover {
+  background: #a82d20;
+}
+@keyframes mos-spin {
+  to { transform: rotate(360deg); }
+}
+.spin-icon {
+  animation: mos-spin 0.8s linear infinite;
+}
+.buf-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  background: #e5f0ed;
+  color: #1c7c6f !important;
+}
+.buf-pill.loading {
+  background: #fff4df;
+  color: #9a5b00 !important;
+}
+.buf-pill.ready {
+  background: #e3f6ed;
+  color: #156e4d !important;
+}
+.time-label.loading {
+  color: #1c7c6f;
+  font-weight: 600;
+}
+.time-label.err {
+  color: #c93b2b;
+  font-weight: 600;
+  cursor: pointer;
+}
 .wave-wrap {
   flex: 1;
   min-width: 110px;
