@@ -47,9 +47,12 @@
       partialConfirm: (done, total) => `当前已完成 ${done} / ${total} 条音频，还有 ${total - done} 条未打分。确定直接提交已完成的打分吗？`,
       footerOk: '本句已全部完成，可继续。',
       footerTodo: (n) => `本句剩余 ${n} 条待评`,
-      dTitle: '感谢参与！盲测打分已完成',
+      dTitle: '感谢测听，辛苦您了！',
       dDescOk: '你的全部打分已安全存入服务器，请保留下方完成码（如需报酬/核验可发送给实验组织者）：',
       dDescFail: '服务器暂时未能接收（可能尚未绑定 D1 或网络受限），但你的全部打分已完整保存在浏览器中！请点击下方「下载本地评分备份 (JSON)」发送给实验组织者，或稍后点击重试。',
+      tmTitle: '感谢测听，辛苦您了！',
+      tmSub: (name) => `${name ? name + '，' : ''}你的评分已成功提交，非常感谢你的耐心与支持！`,
+      tmBtn: '收下比心 💗',
       downloadBtn: '下载本地评分备份 (JSON)',
       retryBtn: '重新提交到服务器',
       topWelcome: '准备开始',
@@ -102,9 +105,12 @@
       partialConfirm: (done, total) => `You have rated ${done} / ${total} clips (${total - done} remaining). Submit the completed ratings anyway?`,
       footerOk: 'Page complete!',
       footerTodo: (n) => `${n} clip(s) remaining on this page`,
-      dTitle: 'Thank You! Listening Test Complete',
+      dTitle: 'Thank You for Listening!',
       dDescOk: 'All ratings have been recorded on the server. Keep your completion code below if needed for verification:',
       dDescFail: 'Could not reach the server right now, but all your ratings are safely preserved! Click "Download Backup JSON" below and send it to the researcher, or retry submitting.',
+      tmTitle: 'Thank You for Listening!',
+      tmSub: (name) => `${name ? name + ', your ' : 'Your '}ratings have been submitted. We truly appreciate your time and effort!`,
+      tmBtn: 'Awesome 💗',
       downloadBtn: 'Download Backup JSON',
       retryBtn: 'Retry Server Submit',
       topWelcome: 'Ready',
@@ -560,6 +566,14 @@
       $('d-status-banner').className = 'banner ok';
       $('d-status-banner').textContent = `Submission ID: ${resData.submission_id} | Set ${resData.set_id} | QC: ${resData.qc_flag}`;
       $('retry-submit-btn').classList.add('hidden');
+
+      // Show animated heart thank-you modal
+      $('tm-title').textContent = t.tmTitle;
+      $('tm-sub').textContent = t.tmSub(state.rater_name);
+      $('tm-code').textContent = resData.completion_code;
+      $('tm-code').classList.remove('hidden');
+      $('tm-close-btn').textContent = t.tmBtn;
+      $('thanks-modal').classList.remove('hidden');
     } else {
       $('d-desc').textContent = t.dDescFail;
       $('d-code').classList.add('hidden');
@@ -724,6 +738,14 @@
 
     $('download-json-btn').addEventListener('click', downloadBackup);
     $('retry-submit-btn').addEventListener('click', submitToServer);
+    const closeThanksModal = () => $('thanks-modal').classList.add('hidden');
+    $('tm-close-btn').addEventListener('click', closeThanksModal);
+    $('thanks-modal').addEventListener('click', (e) => {
+      if (e.target === $('thanks-modal')) closeThanksModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !$('thanks-modal').classList.contains('hidden')) closeThanksModal();
+    });
   }
 
   boot().catch((err) => {

@@ -106,7 +106,7 @@
 
     <!-- Completion Screen -->
     <section id="screen-done" class="card hidden">
-      <h1 id="d-title">感谢参与！评分已成功提交</h1>
+      <h1 id="d-title">感谢测听，辛苦您了！</h1>
       <p id="d-desc"></p>
       <div class="code-box" id="d-code"></div>
       <div id="d-status-banner" class="banner ok"></div>
@@ -116,6 +116,41 @@
       </div>
     </section>
   </main>
+
+  <!-- Animated Heart Thank-You Modal -->
+  <div id="thanks-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+    <div class="modal-card">
+      <div class="heart-stage" aria-hidden="true">
+        <div class="heart-glow"></div>
+        <span class="float-heart fh1">❤</span>
+        <span class="float-heart fh2">💖</span>
+        <span class="float-heart fh3">♥</span>
+        <span class="float-heart fh4">💗</span>
+        <span class="float-heart fh5">✦</span>
+        <span class="float-heart fh6">❤</span>
+        <div class="heart-main">
+          <svg class="heart-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heartGrad" x1="12" y1="10" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff7597"/>
+                <stop offset="50%" stop-color="#ff3b6b"/>
+                <stop offset="100%" stop-color="#d81b56"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 55.2C32 55.2 8 39.8 8 22.8C8 14.9 14.2 9 21.8 9C26.5 9 30.2 11.4 32 14.8C33.8 11.4 37.5 9 42.2 9C49.8 9 56 14.9 56 22.8C56 39.8 32 55.2 32 55.2Z" fill="url(#heartGrad)"/>
+            <path d="M18.5 18.5C15.5 20.4 14.5 23.6 15.2 26.8" stroke="rgba(255,255,255,0.65)" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <span class="hand-emoji">🫶</span>
+        </div>
+      </div>
+      <h2 class="modal-title" id="tm-title">感谢测听，辛苦您了！</h2>
+      <p class="modal-sub" id="tm-sub"></p>
+      <div class="modal-code hidden" id="tm-code"></div>
+      <div>
+        <button class="btn heart-btn" id="tm-close-btn" type="button">收下比心 💗</button>
+      </div>
+    </div>
+  </div>
 
   <script src="./app.js"></script>
 </body>
