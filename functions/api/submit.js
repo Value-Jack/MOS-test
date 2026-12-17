@@ -21,6 +21,11 @@ export async function onRequestPost(context) {
     return jsonResp({ ok: false, error: 'Invalid JSON payload.' }, 400);
   }
 
+  const raterName = String(body.rater_name || '').trim().slice(0, 64);
+  if (!raterName) {
+    return jsonResp({ ok: false, error: 'Username (rater_name) is required.' }, 400);
+  }
+
   const ratings = Array.isArray(body.ratings) ? body.ratings : [];
   if (ratings.length < 1 || ratings.length > 400) {
     return jsonResp({ ok: false, error: `Unexpected rating count: ${ratings.length}` }, 400);
@@ -81,7 +86,6 @@ export async function onRequestPost(context) {
   const submissionId = crypto.randomUUID();
   const createdAt = new Date().toISOString();
   const raterId = String(body.rater_id || submissionId.slice(0, 8)).slice(0, 64);
-  const raterName = String(body.rater_name || '').slice(0, 64);
   const prolificPid = String(body.prolific_pid || '').slice(0, 64);
   const englishLevel = String(body.english_level || '').slice(0, 32);
   const headphone = String(body.headphone || '').slice(0, 32);
